@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Qureshi Edits — Sections 10 to 11 Styles (Pricing & FAQ)
+   ========================================================================== */
+
+/* Pricing Toggle */
+.pricing-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.pricing-toggle-wrapper span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cool-silver);
+}
+
+.toggle-container {
+  width: 60px;
+  height: 30px;
+  background: var(--deep-navy);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border-dark);
+  transition: var(--transition);
+}
+
+.toggle-circle {
+  width: 22px;
+  height: 22px;
+  background: var(--electric-blue);
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+}
+
+.toggle-container.active .toggle-circle {
+  transform: translateX(30px);
+  background: var(--ice-cyan);
+  box-shadow: 0 0 10px rgba(86, 200, 255, 0.5);
+}
+
+.discount-badge {
+  background: rgba(86, 200, 255, 0.15);
+  color: var(--ice-cyan);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+/* Pricing Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  background: var(--deep-navy);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-dark);
+  padding: 3rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden; /* For ribbons */
+}
+
+.pricing-card.highlight-b {
+  border: 2px solid var(--electric-blue);
+  transform: scale(1.03);
+  z-index: 2;
+  box-shadow: 0 25px 60px -15px rgba(37, 99, 235, 0.4);
+}
+
+/* 3D Ribbons / Labels */
+.plan-tag {
+  position: absolute;
+  top: 15px;
+  right: -35px;
+  transform: rotate(45deg);
+  width: 140px;
+  text-align: center;
+  padding: 0.25rem 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+
+.tag-a { background: var(--cool-silver); color: var(--midnight-ink); }
+.tag-b { background: var(--electric-blue); }
+.tag-c { background: var(--ice-cyan); color: var(--midnight-ink); }
+
+.pricing-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.price-display {
+  margin: 1.5rem 0 2rem;
+}
+
+.price-value {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--soft-white);
+}
+
+.price-period {
+  font-size: 0.95rem;
+  color: var(--cool-silver);
+}
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  flex-grow: 1;
+}
+
+.pricing-features li {
+  margin-bottom: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--cool-silver);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  color: var(--ice-cyan);
+  font-weight: 800;
+}
+
+/* Custom Project Card */
+.custom-project-card {
+  margin-top: 3rem;
+  background: var(--midnight-ink);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Trial Band */
+.trial-band {
+  background: linear-gradient(90deg, var(--deep-navy) 0%, var(--midnight-ink) 100%);
+  border-y: 1px solid var(--border-dark);
+  padding: 3rem 0;
+  margin: 4rem 0;
+  text-align: center;
+}
+
+/* FAQ Accordion */
+.faq-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 1.5rem 0;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-question h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--soft-white);
+  transition: color 0.3s ease;
+}
+
+.faq-question:hover h3 {
+  color: var(--ice-cyan);
+}
+
+.faq-icon {
+  font-size: 1.2rem;
+  color: var(--cool-silver);
+  transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: var(--ice-cyan);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer p {
+  padding-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.highlight-b { transform: scale(1); }
+  .custom-project-card { flex-direction: column; text-align: center; }
+}

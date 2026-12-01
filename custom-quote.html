@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Quote — Qureshi Edits</title>
+  <meta name="description" content="Request a custom quote for video editing services. No trial required. Tell us about your project and we'll send a tailored proposal within 24 hours." />
+  <link rel="icon" href="assets/logo/official-logo.png" type="image/png" />
+  <link rel="canonical" href="https://qureshiedits.com/custom-quote.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qureshiedits.com/custom-quote.html" />
+  <meta property="og:title" content="Get a Quote — Qureshi Edits" />
+  <meta property="og:description" content="Request a custom quote for video editing services. No trial required. Tailored proposal within 24 hours." />
+  <meta property="og:image" content="https://qureshiedits.com/assets/logo/og-image.png" />
+  <meta property="og:site_name" content="Qureshi Edits" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://qureshiedits.com/custom-quote.html" />
+  <meta name="twitter:title" content="Get a Quote — Qureshi Edits" />
+  <meta name="twitter:description" content="Request a custom quote for video editing services. No trial required. Tailored proposal within 24 hours." />
+  <meta name="twitter:image" content="https://qureshiedits.com/assets/logo/og-image.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sections-12-14.css" />
+  <script src="utils.js"></script>
+  <script src="config.js"></script>
+  <script src="analytics.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+    });
+</script>
+  <style>
+    @media (max-width: 768px) { .form-row { grid-template-columns: 1fr !important; } }
+    .step-indicator { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .step-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-dark); transition: all 0.3s ease; }
+    .step-dot.active { background: var(--electric-blue); transform: scale(1.3); }
+    .step-dot.completed { background: var(--ice-cyan); }
+    .quote-step { display: none; }
+    .quote-step.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 768px) { .form-row { grid-template-columns: 1fr !important; } }
+  </style>
+</head>
+<body style="background: var(--midnight-ink);">
+
+  <!-- 3D Background Effects -->
+  <div class="bg-3d-gradient" aria-hidden="true"></div>
+  <div class="floating-shapes" aria-hidden="true">
+    <div class="shape-3d shape-1"></div>
+    <div class="shape-3d shape-2"></div>
+    <div class="shape-3d shape-3"></div>
+    <div class="shape-3d shape-4"></div>
+    <div class="shape-3d shape-5"></div>
+    <div class="shape-3d shape-6"></div>
+  </div>
+  <div class="grid-pattern" aria-hidden="true"></div>
+  <div class="particles-container" id="particles-container" aria-hidden="true"></div>
+
+  <!-- Scroll to top indicator -->
+  <button class="scroll-indicator-3d" id="scroll-indicator" aria-label="Scroll to top" style="display: none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+        <span class="logo-text">QURESHI EDITS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="reviews.html" class="header-link">Reviews</a>
+        <a href="custom-quote.html" class="btn btn-primary header-btn">Get My Growth Plan</a>
+        <a href="index.html#contact" class="btn btn-primary header-btn" id="header-trial-btn">Test our creativity for $5</a>
+        <div class="chat-with-us-wrapper">
+          <button class="btn btn-secondary header-btn chat-btn" id="chat-with-us-btn" aria-label="Chat with us">💬 Chat With Us</button>
+          <div class="chat-dropdown" id="chat-dropdown">
+            <div class="chat-dropdown-header">
+              <h4>Chat With Us</h4>
+              <span class="chat-close" id="chat-close">✕</span>
+            </div>
+            <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">Talk to our team. Choose how you'd like to connect:</p>
+            <a href="custom-quote.html" class="chat-option" id="chat-meeting-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Book a Meeting'})">
+              <span class="chat-option-icon">📅</span>
+              <span class="chat-option-text">
+                <strong>Book a Meeting</strong>
+                <small>Get your free growth plan</small>
+              </span>
+            </a>
+            <a href="tel:+919596362602" class="chat-option" id="chat-call-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Call Us'})">
+              <span class="chat-option-icon">📞</span>
+              <span class="chat-option-text">
+                <strong>Call Us</strong>
+                <small>+91 95963 62602</small>
+              </span>
+            </a>
+            <a href="https://wa.me/919596362602" class="chat-option" id="chat-whatsapp-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Chat on WhatsApp'})">
+              <span class="chat-option-icon">💬</span>
+              <span class="chat-option-text">
+                <strong>Chat on WhatsApp</strong>
+                <small>WhatsApp: +91 95963 62602</small>
+              </span>
+            </a>
+          </div>
+        </div>
+        <button class="mobile-toggle" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3rem 0;">
+    <div class="container" style="max-width: 800px;">
+      <div class="section-header text-stagger-lines">
+        <h2 class="text-gradient-flow"><span>Get a Quote Today</span></h2>
+        <p class="text-slide-up-3d" style="animation-delay: 0.2s;">Tell us about your project and we'll send you a tailored proposal.</p>
+      </div>
+
+      <!-- Step Indicators -->
+      <div class="step-indicator">
+        <div class="step-dot active" data-step="1"></div>
+        <div class="step-dot" data-step="2"></div>
+        <div class="step-dot" data-step="3"></div>
+      </div>
+
+      <div class="form-container-box">
+
+        <!-- STEP 1: Basic Info -->
+        <div class="quote-step active" id="step-1">
+          <h3 class="text-slide-up-3d" style="margin-bottom: 1.5rem; color: var(--ice-cyan);"><span>Step 1 of 3 — About You</span></h3>
+          <form id="quote-form-step1">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cq-name">Full Name *</label>
+                <input type="text" id="cq-name" name="name" class="form-control" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="cq-email">Email Address *</label>
+                <input type="email" id="cq-email" name="email" class="form-control" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cq-company">Company / Brand Name <span style="color: var(--cool-silver);">(optional)</span></label>
+              <input type="text" id="cq-company" name="company" class="form-control" placeholder="e.g. Channel or Agency" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cq-country">Country *</label>
+                <select id="cq-country" name="country" class="form-control" required onchange="updateQuoteCurrency(this)">
+                  <option value="">Select country...</option>
+                  <option value="AF">Afghanistan</option>
+                  <option value="AL">Albania</option>
+                  <option value="DZ">Algeria</option>
+                  <option value="AD">Andorra</option>
+                  <option value="AO">Angola</option>
+                  <option value="AG">Antigua and Barbuda</option>
+                  <option value="AR">Argentina</option>
+                  <option value="AM">Armenia</option>
+                  <option value="AU">Australia</option>
+                  <option value="AT">Austria</option>
+                  <option value="AZ">Azerbaijan</option>
+                  <option value="BS">Bahamas</option>
+                  <option value="BH">Bahrain</option>
+                  <option value="BD">Bangladesh</option>
+                  <option value="BB">Barbados</option>
+                  <option value="BY">Belarus</option>
+                  <option value="BE">Belgium</option>
+                  <option value="BZ">Belize</option>
+                  <option value="BJ">Benin</option>
+                  <option value="BT">Bhutan</option>
+                  <option value="BO">Bolivia</option>
+                  <option value="BA">Bosnia and Herzegovina</option>
+                  <option value="BW">Botswana</option>
+                  <option value="BR">Brazil</option>
+                  <option value="BN">Brunei</option>
+                  <option value="BG">Bulgaria</option>
+                  <option value="BF">Burkina Faso</option>
+                  <option value="BI">Burundi</option>
+                  <option value="CM">Cameroon</option>
+                  <option value="CA">Canada</option>
+                  <option value="CV">Cabo Verde</option>
+                  <option value="CF">Central African Republic</option>
+                  <option value="TD">Chad</option>
+                  <option value="CL">Chile</option>
+                  <option value="CN">China</option>
+                  <option value="CO">Colombia</option>
+                  <option value="KM">Comoros</option>
+                  <option value="CD">Congo (Democratic Republic)</option>
+                  <option value="CG">Congo (Republic)</option>
+                  <option value="CR">Costa Rica</option>
+                  <option value="CI">Côte d'Ivoire</option>
+                  <option value="HR">Croatia</option>
+                  <option value="CU">Cuba</option>
+                  <option value="CY">Cyprus</option>
+                  <option value="CZ">Czech Republic</option>
+                  <option value="DK">Denmark</option>
+                  <option value="DJ">Djibouti</option>
+                  <option value="DM">Dominica</option>
+                  <option value="DO">Dominican Republic</option>
+                  <option value="EC">Ecuador</option>
+                  <option value="EG">Egypt</option>
+                  <option value="SV">El Salvador</option>
+                  <option value="GQ">Equatorial Guinea</option>
+                  <option value="ER">Eritrea</option>
+                  <option value="EE">Estonia</option>
+                  <option value="ET">Ethiopia</option>
+                  <option value="FJ">Fiji</option>
+                  <option value="FI">Finland</option>
+                  <option value="FR">France</option>
+                  <option value="GA">Gabon</option>
+                  <option value="GM">Gambia</option>
+                  <option value="GE">Georgia</option>
+                  <option value="DE">Germany</option>
+                  <option value="GH">Ghana</option>
+                  <option value="GR">Greece</option>
+                  <option value="GD">Grenada</option>
+                  <option value="GT">Guatemala</option>
+                  <option value="GN">Guinea</option>
+                  <option value="GW">Guinea-Bissau</option>
+                  <option value="GY">Guyana</option>
+                  <option value="HT">Haiti</option>
+                  <option value="HN">Honduras</option>
+                  <option value="HU">Hungary</option>
+                  <option value="IS">Iceland</option>
+                  <option value="IN">India</option>
+                  <option value="ID">Indonesia</option>
+                  <option value="IR">Iran</option>
+                  <option value="IQ">Iraq</option>
+                  <option value="IE">Ireland</option>
+                  <option value="IL">Israel</option>
+                  <option value="IT">Italy</option>
+                  <option value="JM">Jamaica</option>
+                  <option value="JP">Japan</option>
+                  <option value="JO">Jordan</option>
+                  <option value="KZ">Kazakhstan</option>
+                  <option value="KE">Kenya</option>
+                  <option value="KI">Kiribati</option>
+                  <option value="KP">North Korea</option>
+                  <option value="KR">South Korea</option>
+                  <option value="KW">Kuwait</option>
+                  <option value="KG">Kyrgyzstan</option>
+                  <option value="LA">Laos</option>
+                  <option value="LV">Latvia</option>
+                  <option value="LB">Lebanon</option>
+                  <option value="LS">Lesotho</option>
+                  <option value="LR">Liberia</option>
+                  <option value="LY">Libya</option>
+                  <option value="LI">Liechtenstein</option>
+                  <option value="LT">Lithuania</option>
+                  <option value="LU">Luxembourg</option>
+                  <option value="MG">Madagascar</option>
+                  <option value="MW">Malawi</option>
+                  <option value="MY">Malaysia</option>
+                  <option value="MV">Maldives</option>
+                  <option value="ML">Mali</option>
+                  <option value="MT">Malta</option>
+                  <option value="MH">Marshall Islands</option>
+                  <option value="MR">Mauritania</option>
+                  <option value="MU">Mauritius</option>
+                  <option value="MX">Mexico</option>
+                  <option value="FM">Micronesia</option>
+                  <option value="MD">Moldova</option>
+                  <option value="MC">Monaco</option>
+                  <option value="MN">Mongolia</option>
+                  <option value="ME">Montenegro</option>
+                  <option value="MA">Morocco</option>
+                  <option value="MZ">Mozambique</option>
+                  <option value="MM">Myanmar</option>
+                  <option value="NA">Namibia</option>
+                  <option value="NR">Nauru</option>
+                  <option value="NP">Nepal</option>
+                  <option value="NL">Netherlands</option>
+                  <option value="NZ">New Zealand</option>
+                  <option value="NI">Nicaragua</option>
+                  <option value="NE">Niger</option>
+                  <option value="NG">Nigeria</option>
+                  <option value="MK">North Macedonia</option>
+                  <option value="NO">Norway</option>
+                  <option value="OM">Oman</option>
+                  <option value="PK">Pakistan</option>
+                  <option value="PW">Palau</option>
+                  <option value="PS">Palestine</option>
+                  <option value="PA">Panama</option>
+                  <option value="PG">Papua New Guinea</option>
+                  <option value="PY">Paraguay</option>
+                  <option value="PE">Peru</option>
+                  <option value="PH">Philippines</option>
+                  <option value="PL">Poland</option>
+                  <option value="PT">Portugal</option>
+                  <option value="QA">Qatar</option>
+                  <option value="RO">Romania</option>
+                  <option value="RU">Russia</option>
+                  <option value="RW">Rwanda</option>
+                  <option value="KN">Saint Kitts and Nevis</option>
+                  <option value="LC">Saint Lucia</option>
+                  <option value="VC">Saint Vincent and the Grenadines</option>
+                  <option value="WS">Samoa</option>
+                  <option value="SM">San Marino</option>
+                  <option value="ST">Sao Tome and Principe</option>
+                  <option value="SA">Saudi Arabia</option>
+                  <option value="SN">Senegal</option>
+                  <option value="RS">Serbia</option>
+                  <option value="SC">Seychelles</option>
+                  <option value="SL">Sierra Leone</option>
+                  <option value="SG">Singapore</option>
+                  <option value="SK">Slovakia</option>
+                  <option value="SI">Slovenia</option>
+                  <option value="SB">Solomon Islands</option>
+                  <option value="SO">Somalia</option>
+                  <option value="ZA">South Africa</option>
+                  <option value="SS">South Sudan</option>
+                  <option value="ES">Spain</option>
+                  <option value="LK">Sri Lanka</option>
+                  <option value="SD">Sudan</option>
+                  <option value="SR">Suriname</option>
+                  <option value="SE">Sweden</option>
+                  <option value="CH">Switzerland</option>
+                  <option value="SY">Syria</option>
+                  <option value="TW">Taiwan</option>
+                  <option value="TJ">Tajikistan</option>
+                  <option value="TZ">Tanzania</option>
+                  <option value="TH">Thailand</option>
+                  <option value="TL">Timor-Leste</option>
+                  <option value="TG">Togo</option>
+                  <option value="TO">Tonga</option>
+                  <option value="TT">Trinidad and Tobago</option>
+                  <option value="TN">Tunisia</option>
+                  <option value="TR">Türkiye</option>
+                  <option value="TM">Turkmenistan</option>
+                  <option value="TV">Tuvalu</option>
+                  <option value="UG">Uganda</option>
+                  <option value="UA">Ukraine</option>
+                  <option value="AE">UAE</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="US">United States</option>
+                  <option value="UY">Uruguay</option>
+                  <option value="UZ">Uzbekistan</option>
+                  <option value="VU">Vanuatu</option>
+                  <option value="VA">Vatican City</option>
+                  <option value="VE">Venezuela</option>
+                  <option value="VN">Vietnam</option>
+                  <option value="YE">Yemen</option>
+                  <option value="ZM">Zambia</option>
+                  <option value="ZW">Zimbabwe</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cq-currency">Preferred Currency *</label>
+                <select id="cq-currency" name="currency" class="form-control" required>
+                  <!-- Options populated by QEConfig.getCurrencyOptionsHtml() -->
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-primary header-btn" onclick="goToStep(2)">Next Step →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: Project Details -->
+        <div class="quote-step" id="step-2">
+          <h3 class="text-slide-up-3d" style="margin-bottom: 1.5rem; color: var(--ice-cyan);"><span>Step 2 of 3 — Project Details</span></h3>
+          <form id="quote-form-step2">
+            <div class="form-group">
+              <label>Required Services *</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Long-form videos" /> Long-form videos</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Short-form videos (Shorts, Reels, TikTok)" /> Short-form videos (Shorts, Reels, TikTok)</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Podcast editing" /> Podcast editing</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Video ads / commercials" /> Video ads / commercials</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Motion graphics" /> Motion graphics</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Animation" /> Animation</label>
+                <label class="checkbox-label"><input type="checkbox" name="services[]" value="Others" /> Others</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cq-video-type">Type of Content *</label>
+                <select id="cq-video-type" name="video_type" class="form-control" required>
+                  <option value="">Select type...</option>
+                  <option value="Talking Head">Talking Head</option>
+                  <option value="Educational">Educational</option>
+                  <option value="Documentary">Documentary</option>
+                  <option value="Lifestyle/Vlog">Lifestyle / Vlog</option>
+                  <option value="Real Estate">Real Estate</option>
+                  <option value="Corporate">Corporate</option>
+                  <option value="Music Video">Music Video</option>
+                  <option value="Product Launch">Product Launch</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cq-videos-per-month">Estimated Videos Per Month *</label>
+                <select id="cq-videos-per-month" name="videos_per_month" class="form-control" required>
+                  <option value="">Select...</option>
+                  <option value="1-5">1–5 videos</option>
+                  <option value="6-10">6–10 videos</option>
+                  <option value="11-20">11–20 videos</option>
+                  <option value="20+">20+ videos</option>
+                  <option value="One-time">One-time project</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cq-duration">Average Video Duration *</label>
+                <select id="cq-duration" name="duration" class="form-control" required>
+                  <option value="">Select duration...</option>
+                  <option value="Under 1 min">Under 1 minute</option>
+                  <option value="1-5 min">1–5 minutes</option>
+                  <option value="5-15 min">5–15 minutes</option>
+                  <option value="15-30 min">15–30 minutes</option>
+                  <option value="30-60 min">30–60 minutes</option>
+                  <option value="Over 60 min">Over 60 minutes</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cq-reference">Reference Links <span style="color: var(--cool-silver);">(optional)</span></label>
+                <input type="url" id="cq-reference" name="reference_links" class="form-control" placeholder="Links to similar content you like..." />
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+              <button type="button" class="btn btn-primary header-btn" onclick="goToStep(3)">Next Step →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 3: Budget & Submit -->
+        <div class="quote-step" id="step-3">
+          <h3 class="text-slide-up-3d" style="margin-bottom: 1.5rem; color: var(--ice-cyan);"><span>Step 3 of 3 — Budget & Submission</span></h3>
+          <form id="quote-form-step3">
+            <div class="form-group">
+              <label>Budget Range *</label>
+              <div class="budget-range-group" id="budget-options">
+                <div class="budget-option" onclick="selectBudget(this)" data-value="Under $500/month">Under $500/month</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="$500 - $1,000/month">$500 – $1,000/month</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="$1,000 - $2,500/month">$1,000 – $2,500/month</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="$2,500 - $5,000/month">$2,500 – $5,000/month</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="$5,000+/month">$5,000+/month</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="One-time project">One-time project</div>
+                <div class="budget-option" onclick="selectBudget(this)" data-value="Others">Others</div>
+              </div>
+              <input type="hidden" id="cq-budget" name="budget" required />
+            </div>
+
+            <div class="form-group">
+              <label>Project Description / Requirements *</label>
+              <textarea id="cq-description" name="description" class="form-control" rows="4" placeholder="Describe your editing needs, deadlines, style preferences..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Payment Method *</label>
+              <div class="checkbox-grid" style="margin-top: 0;">
+                <label class="checkbox-label"><input type="radio" name="payment_method" value="Bank Transfer" required /> Bank Transfer</label>
+                <label class="checkbox-label"><input type="radio" name="payment_method" value="UPI (India)" /> UPI (India)</label>
+                <label class="checkbox-label"><input type="radio" name="payment_method" value="Cryptocurrency (BTC/ETH)" /> Cryptocurrency (BTC/ETH)</label>
+                <label class="checkbox-label"><input type="radio" name="payment_method" value="Others" /> Others</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cq-deadline">Target Start Date</label>
+              <input type="date" id="cq-deadline" name="deadline" class="form-control" />
+            </div>
+
+            <!-- Honeypot via QEUtils -->
+            <script>document.write(QEUtils.createHoneypotField())</script>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+              <button type="submit" class="btn btn-primary header-btn" id="quote-submit">Submit Request ✨</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+          </a>
+          <p style="margin-top: 1rem;" id="footer-tagline">Video editing agency for creators and businesses.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#work">Our Work</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="portfolio.html">View All Work</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#contact" id="footer-trial-link">Trial Edit ($5)</a></li>
+            <li><a href="custom-quote.html">Get a Quote</a></li>
+            <li><a href="subscribe.html">Get Price List</a></li>
+            <li><a href="editor-application.html">Join as Editor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footer-copyright">&copy; 2026 Qureshi Edits. All rights reserved.</p>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="billing-policy.html">Billing Policy</a>
+        </div>
+        <a href="admin.html" class="admin-footer-icon" title="Admin Access" aria-label="Admin Access">🔒</a>
+      </div>
+    </div>  </footer>
+
+  <script>
+    // Populate currency dropdown from config
+    document.getElementById('cq-currency').innerHTML = QEConfig.getCurrencyOptionsHtml();
+
+    function goToStep(step) {
+      document.querySelectorAll('.quote-step').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.step-dot').forEach(d => d.classList.remove('active'));
+      document.getElementById(`step-${step}`).classList.add('active');
+      document.querySelectorAll('.step-dot').forEach((d, i) => {
+        d.classList.toggle('completed', i < step - 1);
+        d.classList.toggle('active', i === step - 1);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectBudget(el) {
+      document.querySelectorAll('.budget-option').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      const val = el.getAttribute('data-value');
+      const hiddenInput = document.getElementById('cq-budget');
+      hiddenInput.value = val;
+    }
+
+    function updateQuoteCurrency(select) {
+      const curr = QEConfig.getCurrencyForCountry(select.value);
+      if (curr) {
+        const opt = document.querySelector(`#cq-currency option[value="${curr}"]`);
+        if (opt) opt.selected = true;
+      }
+    }
+
+    // Form submission with validation, honeypot, and success handling
+    document.getElementById('quote-form-step3')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('quote-submit');
+
+      // Honeypot check
+      if (QEUtils.checkHoneypot(form)) {
+        QEUtils.showFormSuccess(form, 'Request Received.', 'We will send your quote by email within 24 hours.', 'Back to Home', 'index.html');
+        return;
+      }
+
+      // Basic validation
+      if (!QEUtils.validateRequiredFields(form)) {
+        alert('Please fill in all required fields correctly.');
+        return;
+      }
+
+      QEUtils.setFormSubmitting(form, submitBtn, 'Sending...');
+
+      const formData = {
+        action: 'submission',
+        form_type: 'custom_quote',
+        timestamp: new Date().toISOString(),
+        name: document.getElementById('cq-name').value.trim(),
+        email: document.getElementById('cq-email').value.trim(),
+        company: document.getElementById('cq-company').value.trim(),
+        country: document.getElementById('cq-country').value,
+        currency: document.getElementById('cq-currency').value,
+        services: Array.from(document.querySelectorAll('input[name="services[]"]:checked')).map(cb => cb.value),
+        video_type: document.getElementById('cq-video-type').value,
+        videos_per_month: document.getElementById('cq-videos-per-month').value,
+        duration: document.getElementById('cq-duration').value,
+        reference_links: document.getElementById('cq-reference').value.trim(),
+        budget: document.getElementById('cq-budget').value,
+        description: document.getElementById('cq-description').value.trim(),
+        payment_method: document.querySelector('input[name="payment_method"]:checked')?.value || '',
+        deadline: document.getElementById('cq-deadline').value
+      };
+
+      if (window.QEAnalytics) {
+        QEAnalytics.trackLead('Custom Quote');
+      }
+
+      // Submit to Google Apps Script
+      const scriptUrl = QEConfig?.forms?.scriptUrl;
+      if (scriptUrl) {
+        try {
+          const response = await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(formData)
+          });
+          const result = await response.json();
+          if (result.success || result.result === "success") {
+            QEUtils.showFormSuccess(form, 'Request Received.', 'We will send your quote by email within 24 hours.', 'Back to Home', 'index.html');
+          } else {
+            throw new Error(result.error || 'Submission failed');
+          }
+        } catch (err) {
+          console.error('Submission error:', err);
+          QEUtils.resetFormSubmit(form, submitBtn, 'Submit Request ✨');
+          alert('Something went wrong. Please try again or email hello.qureshiedits@gmail.com');
+        }
+      } else {
+        // Fallback: simulate success locally (for testing without Apps Script URL)
+        await new Promise(resolve => setTimeout(resolve, 500));
+        QEUtils.showFormSuccess(form, 'Request Received.', 'We will send your quote by email within 24 hours.', 'Back to Home', 'index.html');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      QEUtils.initMobileNav();
+      QEUtils.initChatDropdown();
+      QEUtils.init3DEffects();
+      // Sync fresh data from backend on page load
+      if (window.QESiteSettings) window.QESiteSettings.syncFromBackend();
+      // Re-render when backend data syncs
+      document.addEventListener('qe:data-synced', () => {
+        if (window.QESiteSettings) window.QESiteSettings.applyAll();
+      });
+    });
+  </script>
+</body>
+</html>

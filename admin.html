@@ -1,0 +1,1998 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Qureshi Edits</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="assets/logo/official-logo.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="utils.js"></script>
+  <script src="config.js"></script>
+  <script src="analytics.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+    });
+  </script>
+  <script src="indexeddb-helper.js"></script>
+  <style>
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .admin-section {
+      background: var(--deep-navy);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-dark);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .admin-section h2 {
+      color: var(--ice-cyan);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 1rem;
+    }
+    .admin-form {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--soft-white);
+      font-size: 0.9rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--midnight-ink);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      color: var(--soft-white);
+      font-family: var(--font-family);
+      font-size: 0.95rem;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+    }
+    .btn-admin {
+      padding: 0.75rem 1.5rem;
+      background: var(--electric-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .btn-admin:hover {
+      background: var(--electric-blue-hover);
+    }
+    .btn-admin.secondary {
+      background: transparent;
+      border: 1px solid var(--cool-silver);
+      color: var(--cool-silver);
+    }
+    .btn-admin.secondary:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+    }
+    .video-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: var(--midnight-ink);
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+    }
+    .video-item-info h4 {
+      color: var(--soft-white);
+      margin-bottom: 0.25rem;
+    }
+    .video-item-meta {
+      font-size: 0.85rem;
+      color: var(--cool-silver);
+    }
+    .video-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn-icon {
+      padding: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      color: var(--cool-silver);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-icon:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--midnight-ink);
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-card h3 {
+      color: var(--ice-cyan);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .stat-card p {
+      color: var(--cool-silver);
+      font-size: 0.9rem;
+    }
+    .login-form {
+      max-width: 400px;
+      margin: 4rem auto;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .analytics-chart {
+      background: var(--midnight-ink);
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .video-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body style="background: var(--midnight-ink);">
+
+  <!-- Login Section -->
+  <div id="login-section">
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+          <span class="logo-text">QURESHI EDITS</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <div class="admin-section" style="max-width: 400px; margin: 4rem auto;">
+        <h2>🔒 Admin Login</h2>
+        <p style="color: var(--cool-silver); margin-bottom: 1.5rem;">
+          This area is restricted to authorized personnel only.
+        </p>
+        <form id="login-form" class="admin-form">
+          <div class="form-group">
+            <label for="admin-password">Admin Password</label>
+            <input type="password" id="admin-password" class="form-control" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn-admin" id="login-btn" style="width: 100%;">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Panel -->
+  <div id="admin-panel" class="hidden">
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+        </a>
+        <div style="margin-left: auto;">
+          <button class="btn-admin secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <!-- Showreel Management Section -->
+      <div class="admin-section">
+        <h2>🎥 Showreel Management</h2>
+        <p style="color: var(--cool-silver); font-size: 0.9rem; margin-bottom: 1.5rem;">Manage the showreel video displayed on the homepage. Paste a YouTube/Vimeo embed URL.</p>
+        <form id="showreel-form" class="admin-form">
+          <div class="form-group">
+            <label for="showreel-url">Showreel Embed URL</label>
+            <input type="url" id="showreel-url" class="form-control" placeholder="https://www.youtube.com/embed/VIDEO_ID" />
+            <small style="color: var(--cool-silver);">Use embed URL format: https://www.youtube.com/embed/VIDEO_ID or https://player.vimeo.com/video/VIDEO_ID</small>
+          </div>
+          <div class="form-group">
+            <label for="showreel-text">Showreel Display Text</label>
+            <input type="text" id="showreel-text" class="form-control" placeholder="Showreel, 45 seconds" />
+          </div>
+          <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn-admin" id="save-showreel-btn">💾 Save Showreel</button>
+            <button type="button" class="btn-admin secondary" onclick="clearShowreel()">🗑️ Remove Showreel</button>
+          </div>
+        </form>
+        <div id="current-showreel" style="margin-top: 1.5rem; display: none;">
+          <h4 style="color: var(--ice-cyan); margin-bottom: 0.5rem;">Current Showreel Preview</h4>
+          <div style="aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border-dark);">
+            <iframe id="showreel-preview" src="" frameborder="0" allowfullscreen style="width: 100%; height: 100%;"></iframe>
+          </div>
+          <p style="margin-top: 0.5rem; color: var(--cool-silver); font-size: 0.85rem;" id="showreel-preview-text"></p>
+        </div>
+      </div>
+
+      <!-- Add Video Section -->
+      <div class="admin-section">
+        <h2>🎬 Add / Edit Video</h2>
+        <form id="add-video-form" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="video-title">Video Title *</label>
+              <input type="text" id="video-title" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="video-thumbnail">Thumbnail URL</label>
+              <input type="url" id="video-thumbnail" class="form-control" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Main Category * <span style="color: var(--cool-silver); font-weight: normal; font-size: 0.85rem;">(Select exactly one — Short or Long)</span></label>
+            <div id="category-checkboxes" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; padding: 1rem; background: var(--midnight-ink); border-radius: 6px; border: 1px solid var(--border-dark);">
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--soft-white);">
+                <input type="radio" name="video-categories" value="short-form" required style="accent-color: var(--electric-blue); width: 18px; height: 18px;" />
+                Short-Form
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--soft-white);">
+                <input type="radio" name="video-categories" value="long-form" required style="accent-color: var(--electric-blue); width: 18px; height: 18px;" />
+                Long-Form
+              </label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="video-subcategory">Subcategories * (select one or more)</label>
+              <select id="video-subcategory" class="form-control" required multiple>
+                <option value="talking-head">Talking Head</option>
+                <option value="documentary">Documentary</option>
+                <option value="real-estate">Real Estate</option>
+                <option value="explainer">Explainer</option>
+                <option value="corporate">Corporate</option>
+                <option value="podcast">Podcast</option>
+                <option value="motion-graphics">Motion Graphics</option>
+                <option value="ads">Ads</option>
+                <option value="lifestyle">Lifestyle</option>
+                <option value="faceless">Faceless</option>
+              </select>
+              <small style="color: var(--cool-silver); font-size: 0.8rem;">Hold Ctrl/Cmd to select multiple</small>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="text" id="new-subcategory" class="form-control" placeholder="Add new subcategory (e.g., Music Video)" style="flex: 1;" />
+                <button type="button" class="btn-admin" id="add-subcategory-btn" style="white-space: nowrap;">+ Add</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="video-tags">Tags (comma separated)</label>
+              <input type="text" id="video-tags" class="form-control" placeholder="e.g., education, tutorial, branding" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="video-link">Video Link (YouTube, Vimeo, Wistia, TikTok, Instagram, Facebook, Google Drive, or direct .mp4/.webm)</label>
+            <input type="url" id="video-link" class="form-control" placeholder="https://youtube.com/watch?v=... or https://vimeo.com/123456789 or https://example.com/video.mp4" />
+            <div id="link-preview-error" style="color: #f87171; font-size: 0.9rem; margin-top: 0.25rem; display: none;"></div>
+            <div id="link-preview-container" style="margin-top: 0.75rem;"></div>
+          </div>
+          <button type="submit" class="btn-admin" id="add-video-btn">Add Video</button>
+        </form>
+      </div>
+
+      <!-- Manage Videos Section -->
+      <div class="admin-section">
+        <h2>📹 Manage Videos</h2>
+        <div id="video-list" class="video-list">
+          <!-- Videos will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Homepage Video Selector -->
+      <div class="admin-section">
+        <h2>🏠 Homepage Video Selector</h2>
+        <p>Choose which up to 6 portfolio videos appear on the homepage "Our Work" section. Tick the boxes, then save.</p>
+        <div id="homepage-video-picker" style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
+          <p style="color: var(--cool-silver); font-size: 0.85rem;">No videos yet. Add videos in the "Manage Videos" section above first.</p>
+        </div>
+        <button id="save-homepage-videos" class="btn-admin" style="width: 100%; font-size: 1rem; padding: 0.75rem;">💾 Save Homepage Selections</button>
+        <small style="color: var(--cool-silver); font-size: 0.75rem; display: block; margin-top: 0.5rem;">Max 6 videos. If more than 6 are ticked, only the first 6 are used.</small>
+      </div>
+
+      <!-- Case Studies Section -->
+      <div class="admin-section">
+        <h2>📂 Case Studies</h2>
+        <form id="add-case-study-form" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cs-title">Case Study Title *</label>
+              <input type="text" id="cs-title" class="form-control" placeholder="e.g., Brand X Channel Growth" required />
+            </div>
+            <div class="form-group">
+              <label for="cs-client-type">Client Type / Niche</label>
+              <input type="text" id="cs-client-type" class="form-control" placeholder="e.g., YouTube educational channel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cs-description">Description *</label>
+            <textarea id="cs-description" class="form-control" rows="3" placeholder="Brief description of the project..." required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cs-result-before">Result Before (Views)</label>
+              <input type="text" id="cs-result-before" class="form-control" placeholder="e.g., 2,000" />
+            </div>
+            <div class="form-group">
+              <label for="cs-result-after">Result After (Views)</label>
+              <input type="text" id="cs-result-after" class="form-control" placeholder="e.g., 7,000" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cs-percentage">Percentage Increase</label>
+              <input type="text" id="cs-percentage" class="form-control" placeholder="e.g., +250%" />
+            </div>
+            <div class="form-group">
+              <label for="cs-images">Image/Video URL (optional)</label>
+              <input type="url" id="cs-images" class="form-control" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cs-client-quote">Client Quote (optional)</label>
+            <textarea id="cs-client-quote" class="form-control" rows="2" placeholder="Client testimonial..."></textarea>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <label class="checkbox-label" style="margin: 0; color: var(--cool-silver);">
+              <input type="checkbox" id="cs-published" checked style="accent-color: var(--electric-blue); width: 18px; height: 18px;" />
+              Publish case study
+            </label>
+          </div>
+          <button type="submit" class="btn-admin" id="add-case-study-btn">Save Case Study</button>
+        </form>
+
+        <div id="case-study-list" class="video-list" style="margin-top: 1.5rem;">
+          <!-- Case studies will be loaded here -->
+        </div>
+        <button class="btn-admin" id="save-cs-btn" style="margin-top: 1rem;">💾 Save Case Studies</button>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="admin-section">
+        <h2>⭐ Manage Reviews</h2>
+        <p style="color: var(--cool-silver); font-size: 0.9rem; margin-bottom: 1.5rem;">Edit or delete any client review. New reviews from the form also appear here.</p>
+        <div id="review-list">
+          <!-- Dynamically rendered -->
+        </div>
+        <button class="btn-admin" id="save-reviews-btn" style="margin-top: 1rem;">💾 Save Reviews</button>
+      </div>
+
+      <!-- Issue Review Code Section -->
+      <div class="admin-section">
+        <h2>🔐 Issue Review Code</h2>
+        <p style="color: var(--cool-silver); font-size: 0.9rem; margin-bottom: 1.5rem;">Generate a unique review code for a client. They'll receive an email with the code and a link to submit their review.</p>
+        <form id="issue-code-form" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ic-client-name">Client Name *</label>
+              <input type="text" id="ic-client-name" class="form-control" placeholder="Client's full name" required />
+            </div>
+            <div class="form-group">
+              <label for="ic-client-email">Client Email *</label>
+              <input type="email" id="ic-client-email" class="form-control" placeholder="client@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ic-project-details">Project Details *</label>
+            <textarea id="ic-project-details" class="form-control" rows="3" placeholder="e.g., 5 short-form videos for YouTube channel, delivered March 2024" required></textarea>
+          </div>
+          <button type="submit" class="btn-admin" id="issue-code-submit-btn" style="width: 100%;">📨 Generate & Send Code</button>
+        </form>
+        <div id="issue-code-result" style="margin-top: 1rem; display: none; padding: 1rem; background: var(--midnight-ink); border-radius: 6px; border: 1px solid var(--border-dark);"></div>
+      </div>
+
+      <!-- Site Settings Section -->
+      <div class="admin-section">
+        <h2>⚙️ Site Settings</h2>
+        <p style="color: var(--cool-silver); font-size: 0.9rem; margin-bottom: 1.5rem;">Control all dynamic content on the website. Changes here update live site via Google Sheets backend.</p>
+
+        <!-- Hero Section Settings -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Hero Section</h3>
+        <div class="form-group">
+          <label for="site-hero-headline">Hero Headline (supports <br> for line breaks)</label>
+          <textarea id="site-hero-headline" class="form-control" rows="3" placeholder="Professional video editing<br>that keeps viewers watching."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="site-hero-subline">Hero Subline</label>
+          <textarea id="site-hero-subline" class="form-control" rows="3" placeholder="We edit long-form videos, Shorts, Reels, TikToks, and podcast clips for creators and brands who want higher retention — without the stress of managing in-house editors."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="site-showreel-url">Showreel Video URL (YouTube/Vimeo embed URL)</label>
+          <input type="url" id="site-showreel-url" class="form-control" placeholder="https://www.youtube.com/embed/VIDEO_ID" />
+        </div>
+        <div class="form-group">
+          <label for="site-showreel-text">Showreel Display Text</label>
+          <input type="text" id="site-showreel-text" class="form-control" placeholder="Showreel, 45 seconds" />
+        </div>
+
+        <!-- Trust Strip / Hero Stats Settings -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Trust Strip Stats (Homepage Top)</h3>
+        <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">These are the 3 stats shown in the trust strip at the top of the homepage.</p>
+        <div id="trust-stats-list">
+          <!-- Dynamically rendered -->
+        </div>
+        <button class="btn-admin" id="save-trust-stats-btn" style="margin-top: 1rem;">💾 Save Trust Strip Stats</button>
+
+        <!-- Statistics Section Settings (Agency Statistics Section) -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Agency Statistics (Stats Section)</h3>
+        <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">These are the 3 animated counter stats in the dedicated statistics section.</p>
+        <div id="agency-stats-list">
+          <!-- Dynamically rendered -->
+        </div>
+        <button class="btn-admin" id="save-agency-stats-btn" style="margin-top: 1rem;">💾 Save Agency Statistics</button>
+
+        <!-- Pricing Settings -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Pricing Display</h3>
+        <div class="form-group">
+          <label for="site-trial-price">Trial Edit Price</label>
+          <input type="text" id="site-trial-price" class="form-control" placeholder="$5" />
+        </div>
+        <div class="form-group">
+          <label for="site-trial-duration">Trial Edit Duration/Description</label>
+          <input type="text" id="site-trial-duration" class="form-control" placeholder="1-minute edit" />
+        </div>
+
+        <!-- Footer Settings -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Footer Content</h3>
+        <div class="form-group">
+          <label for="site-footer-tagline">Footer Tagline</label>
+          <input type="text" id="site-footer-tagline" class="form-control" placeholder="Video editor for creators and businesses." />
+        </div>
+        <div class="form-group">
+          <label for="site-footer-copyright">Copyright Text</label>
+          <input type="text" id="site-footer-copyright" class="form-control" placeholder="© 2026 Qureshi Edits. All rights reserved." />
+        </div>
+
+        <!-- Contact Info -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Contact Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="site-email">Email</label>
+            <input type="email" id="site-email" class="form-control" placeholder="hello.qureshiedits@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="site-whatsapp">WhatsApp Number (with country code, no +)</label>
+            <input type="text" id="site-whatsapp" class="form-control" placeholder="919596362602" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="site-whatsapp-url">WhatsApp URL</label>
+          <input type="url" id="site-whatsapp-url" class="form-control" placeholder="https://wa.me/919596362602" />
+        </div>
+
+        <!-- FAQ Settings -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">FAQ Items</h3>
+        <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">Manage FAQ questions and answers. These appear on the homepage FAQ section.</p>
+        <div id="faq-list">
+          <!-- Dynamically rendered -->
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button class="btn-admin" id="add-faq-btn">+ Add FAQ</button>
+          <button class="btn-admin" id="save-faq-btn">💾 Save FAQ</button>
+        </div>
+
+        <!-- Social Links -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Social Links (Follow Us Section)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="site-youtube-url">YouTube URL</label>
+            <input type="url" id="site-youtube-url" class="form-control" placeholder="https://youtube.com/@qureshiedits" />
+          </div>
+          <div class="form-group">
+            <label for="site-instagram-url">Instagram URL</label>
+            <input type="url" id="site-instagram-url" class="form-control" placeholder="https://instagram.com/qureshiedits" />
+          </div>
+          <div class="form-group">
+            <label for="site-linkedin-url">LinkedIn URL</label>
+            <input type="url" id="site-linkedin-url" class="form-control" placeholder="https://linkedin.com/company/qureshiedits" />
+          </div>
+          <div class="form-group">
+            <label for="site-twitter-url">Twitter/X URL</label>
+            <input type="url" id="site-twitter-url" class="form-control" placeholder="https://twitter.com/qureshiedits" />
+          </div>
+        </div>
+
+        <!-- Legal Pages Content (for reference - actual pages are separate HTML files) -->
+        <h3 style="color: var(--ice-cyan); margin: 2rem 0 1rem; border-bottom: 1px solid var(--border-dark); padding-bottom: 0.5rem;">Legal Pages Status</h3>
+        <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">These are separate HTML files. This section tracks their status for admin reference.</p>
+        <div id="legal-pages-status">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-dark);">
+          <button class="btn-admin" id="save-all-site-settings" style="width: 100%; font-size: 1.1rem; padding: 1rem;">💾 SAVE ALL SITE SETTINGS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // GOOGLE SHEETS BACKEND CONFIGURATION
+    // ============================================================
+    const APPS_SCRIPT_URL = QEConfig?.forms?.scriptUrl || 'https://script.google.com/macros/s/AKfycbzVoGBvWL_X4nk7ZkhXA9ILiCpMOlwHUjCWSDyVhjOhOkPO0QO3ePW9hSzaC8oJoWEH/exec';
+
+    // ============================================================
+    // AUTHENTICATION SYSTEM
+    // ============================================================
+    let currentSessionId = // const val = await QEIndexedDB.getItem('qe_session_id'); localStorage.getItem('qe_session_id') || '';
+
+    async function apiGet(action) {
+      const url = `${APPS_SCRIPT_URL}?action=${action}${currentSessionId ? '&session_id=' + encodeURIComponent(currentSessionId) : ''}`;
+      const response = await fetch(url);
+      return response.json();
+    }
+
+    async function apiPost(action, data) {
+      const formData = {
+        action: action,
+        ...data
+      };
+      if (currentSessionId) {
+        formData.session_id = currentSessionId;
+      }
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(formData)
+      });
+      return response.json();
+    }
+
+    // Save data to Google Sheets backend with version tracking and session auth
+    async function saveToSheets(dataType, data) {
+      try {
+        const result = await apiPost('admin_save_data', {
+          data_type: dataType,
+          _version: // const val = await QEIndexedDB.getItem(`qe_version_${dataType}`); localStorage.getItem(`qe_version_${dataType}`),
+          data: JSON.stringify(data)
+        });
+
+        if (!result.success) {
+          if (result.result === 'conflict') {
+            console.warn('⚠️ Data conflict detected!');
+            showConflictWarning(result.details);
+            return false;
+          }
+          if (result.errorCode === 'AUTH_REQUIRED') {
+            handleAuthFailure(result.error);
+            return false;
+          }
+          throw new Error(result.error || 'Save failed');
+        }
+
+        // Update local version tracking
+        if (result.details?.version) {
+          localStorage.setItem(`qe_version_${dataType}`, result.details.version) // QEIndexedDB.setItem(`qe_version_${dataType}`, result.details.version);
+        }
+
+        return true;
+      } catch (err) {
+        console.error('Save to Sheets error:', err);
+        // Fallback to localStorage
+        localStorage.setItem(`qe_${dataType}`, JSON.stringify(data) // QEIndexedDB.setItem(`qe_${dataType}`, JSON.stringify(data));
+        localStorage.setItem(`qe_version_${dataType}`, new Date() // QEIndexedDB.setItem(`qe_version_${dataType}`, new Date().toISOString());
+        return false;
+      }
+    }
+
+    // Show conflict warning when data was modified by another admin
+    function showConflictWarning(details) {
+      if (!details) return;
+
+      const msg = `⚠️ Data Conflict Detected!
+
+Another administrator has updated this data since you opened the panel. This will overwrite your changes.
+
+Click OK to refresh and see the latest version.`;
+
+      if (confirm(msg)) {
+        location.reload();
+      }
+    }
+
+    // Load data from Google Sheets backend
+    async function loadFromSheets(dataType) {
+      try {
+        const result = await apiGet('admin_get_data');
+        if (result && result.data && (result.success === true || result.result === 'success')) {
+          return result.data[dataType] || null;
+        }
+        return null;
+      } catch (err) {
+        console.error('Load from Sheets error:', err);
+        return null;
+      }
+    }
+
+    // Load all admin data from Google Sheets
+    async function loadAllAdminData() {
+      try {
+        const result = await apiGet('admin_get_data');
+        if (result && result.data && (result.success === true || result.result === 'success')) {
+          return result.data;
+        }
+        return {};
+      } catch (err) {
+        console.error('Load all admin data error:', err);
+        return {};
+      }
+    }
+
+    // ============================================================
+    // DEFAULT DATA (must be defined before functions that use them)
+    // ============================================================
+    const defaultReviews = [
+      { id: 1, name: "Sarah Jenkins", channelName: "My Channel", channelLink: "", role: "YouTube creator", rating: 5, text: "Qureshi Edits transformed my channel. Before working with them, I struggled to break 10k views. Within three months, my subscriber count grew by 180%. Their team understands pacing and retention perfectly." },
+      { id: 2, name: "David Ross", channelName: "Fitness Brand", channelLink: "", role: "Founder", rating: 5, text: "I've hired freelancers before, but the consistency of Qureshi Edits is unmatched. They handled our 100-video series without a single missed deadline. The 175% growth in our viewership is a direct result of their storytelling." },
+      { id: 3, name: "Emily Chen", channelName: "Real Estate Agency", channelLink: "", role: "Marketing Director", rating: 4, text: "Professional, fast, and incredibly creative. We needed high-end property tours edited for social media. The team delivered cinematic quality that helped us close three major listings." },
+      { id: 4, name: "Michael O'Connor", channelName: "My Podcast", channelLink: "", role: "Host", rating: 5, text: "Turning a two-hour podcast into engaging shorts used to be a nightmare. Qureshi Edits took over post-production and my short-form following exploded. They know exactly where the viral moments are." },
+      { id: 5, name: "Priya Sharma", channelName: "My Channel", channelLink: "", role: "Travel Creator", rating: 5, text: "The team is a delight to work with. They took my raw travel footage and turned it into a visual masterpiece. My engagement rates have tripled. It feels like having a full production studio in my pocket." },
+      { id: 6, name: "Thomas Mueller", channelName: "Auto Review Channel", channelLink: "", role: "Product Lead", rating: 4, text: "Technical content can be boring, but Qureshi Edits found a way to make it exciting. Their motion graphics and B-roll integration are top-tier. Our average view duration increased significantly." },
+      { id: 7, name: "Jessica Alaba", channelName: "Gaming Company", channelLink: "", role: "Creative Lead", rating: 4, text: "We've worked with many agencies, but none match the speed and quality here. They turned around 40 gaming highlights in a week, and our streaming subscriptions skyrocketed." },
+      { id: 8, name: "Robert King", channelName: "My Cooking Channel", channelLink: "", role: "Owner", rating: 5, text: "I was skeptical about hiring an agency for my cooking channel, but they proved me wrong. The color grading makes the food pop, and the sound design is perfect. My channel finally looks professional." },
+      { id: 9, name: "Linda Martinez", channelName: "Online Learning Platform", channelLink: "", role: "VP of Content", rating: 5, text: "Qureshi Edits is our secret weapon. They manage 45+ video modules for our online courses. Student feedback on video quality has been overwhelmingly positive." },
+      { id: 10, name: "James Wilson", channelName: "My DIY Channel", channelLink: "", role: "Founder", rating: 4, text: "Incredible turnaround times. I send raw files in the morning and have a polished video the next day. The 175% growth in views speaks for itself." },
+      { id: 11, name: "Aisha Khan", channelName: "My Beauty Channel", channelLink: "", role: "Beauty Creator", rating: 5, text: "I've seen a massive jump in my Reels reach since hiring Qureshi Edits. They understand the algorithm and edit for retention. My followers love the new style." },
+      { id: 12, name: "Brian Douglas", channelName: "Music Group", channelLink: "", role: "Manager", rating: 5, text: "They edited our live session videos and the result was magic. They captured the energy of the performance perfectly. The video has over 500k views now." },
+      { id: 13, name: "Chloe Dubois", channelName: "Fashion Brand", channelLink: "", role: "Director", rating: 4, text: "The sense of style at Qureshi Edits is impeccable. They knew exactly how to cut our runway footage to make it look chic and modern. A very professional team." },
+      { id: 14, name: "Kevin Patel", channelName: "My Crypto Channel", channelLink: "", role: "Founder", rating: 5, text: "The crypto niche is crowded. Qureshi Edits helped me stand out with clean, informative, fast-paced edits. My subscriber count has doubled since we started." },
+      { id: 15, name: "Rachel Green", channelName: "Sustainability Brand", channelLink: "", role: "Head of Marketing", rating: 4, text: "We needed a documentary-style video for our sustainability campaign. Qureshi Edits delivered a beautiful piece of content that performed extremely well on LinkedIn." },
+      { id: 16, name: "Mark Stevens", channelName: "My Sports Channel", channelLink: "", role: "Host", rating: 5, text: "Working with Qureshi Edits has been a game-changer. They handle all our game highlights and analysis breakdowns. The quality is always crisp and broadcast-ready." },
+      { id: 17, name: "Nina Petrova", channelName: "My Art Channel", channelLink: "", role: "Owner", rating: 5, text: "I was looking for someone to edit my painting tutorials. Qureshi Edits made the process simple. The time-lapse sequences and text overlays were exactly what I needed." },
+      { id: 18, name: "Andrew Taylor", channelName: "Startup", channelLink: "", role: "CEO", rating: 4, text: "I've seen a 175% increase in my LinkedIn video views. The captions are accurate, the cuts are sharp, and the subtitles are perfectly timed. Great work." },
+      { id: 19, name: "Fatima Al-Sayed", channelName: "Modest Fashion Brand", channelLink: "", role: "Founder", rating: 5, text: "They are respectful of cultural nuances and editing trends. My lookbooks have never looked better. The transitions are smooth and creative." },
+      { id: 20, name: "Chris Bennett", channelName: "Outdoor Adventure Channel", channelLink: "", role: "Owner", rating: 5, text: "The drone footage integration was seamless. They took my action-camera files and made them look like a nature documentary. My audience loves the cinematic style." },
+      { id: 21, name: "Monica Vale", channelName: "Local Cafe", channelLink: "", role: "Manager", rating: 4, text: "We hired them for a commercial. The final cut was funny, engaging, and perfectly timed. We saw a huge spike in foot traffic the week it aired." },
+      { id: 22, name: "Yuri Tanaka", channelName: "My Tech Channel", channelLink: "", role: "Tech Reviewer", rating: 5, text: "Qureshi Edits understands the tech audience. They focus on the details that matter. The B-roll they source is always relevant. My affiliate conversion rate has improved." },
+      { id: 23, name: "Elena Rossi", channelName: "My Travel Vlog", channelLink: "", role: "Founder", rating: 4, text: "They edited our travel vlogs to perfection. The storytelling pulled viewers in, and we saw a 175% increase in subscribers in just four months." },
+      { id: 24, name: "Marcus Thorne", channelName: "My Book Launch", channelLink: "", role: "Author", rating: 5, text: "I needed a book trailer. Qureshi Edits delivered a suspenseful, moody video that gave me chills. They are masters of atmosphere and sound design." },
+      { id: 25, name: "Samantha Reed", channelName: "Corporate Training Team", channelLink: "", role: "HR Director", rating: 4, text: "We hired Qureshi Edits for internal training videos. They took dry material and made it engaging. Our employees actually enjoy watching the modules now." },
+      { id: 26, name: "Diego Silva", channelName: "My Dance Channel", channelLink: "", role: "Host", rating: 5, text: "The color correction on our dance videos is stunning. The vibrant energy is captured in every frame. They really know how to make a video pop." },
+      { id: 27, name: "Olivia Brown", channelName: "Animal Rescue", channelLink: "", role: "Founder", rating: 5, text: "A huge thank you to the team for editing our charity appeal video. They delivered an emotional piece that helped us exceed our fundraising goal." },
+      { id: 28, name: "Liam Connors", channelName: "Gadget Company", channelLink: "", role: "Product Manager", rating: 4, text: "The motion graphics the team produced for our product launch were top-tier. They explained the specs clearly and visually. Sales exceeded expectations." },
+      { id: 29, name: "Ava Martinez", channelName: "My Lifestyle Vlog", channelLink: "", role: "Creator", rating: 5, text: "They make editing look easy. I upload my raw talking-head video, and they add all the magic—B-roll, zooms, sounds. My retention has never been higher." },
+      { id: 30, name: "Noah Kim", channelName: "My Gaming Channel", channelLink: "", role: "Streamer", rating: 5, text: "Qureshi Edits highlights are the best on the platform. They caught plays I didn't even realize happened. My compilation video hit a new view record." },
+      { id: 31, name: "Grace Holloway", channelName: "Wellness Brand", channelLink: "", role: "Founder", rating: 4, text: "The team gave our wellness series a calm, premium feel without making it slow. Our watch time improved noticeably, and clients keep mentioning the video quality." },
+      { id: 32, name: "Ethan Brooks", channelName: "Finance Firm", channelLink: "", role: "Director", rating: 5, text: "Finance content needs clarity and trust. Qureshi Edits delivered both. The graphics are clean, the pacing is smart, and our lead inquiries increased after the campaign." },
+      { id: 33, name: "Mia Thompson", channelName: "Floral Business", channelLink: "", role: "Owner", rating: 5, text: "They turned simple product clips into elegant social videos. The editing feels premium but still natural. Our engagement and inquiries both went up." },
+      { id: 34, name: "Lucas Ferreira", channelName: "Sneaker Brand", channelLink: "", role: "Marketing Lead", rating: 4, text: "We needed launch videos that felt energetic and young. Qureshi Edits nailed the tone. The cuts, music, and transitions were exactly on brand." },
+      { id: 35, name: "Hannah Weiss", channelName: "Law Firm", channelLink: "", role: "Partner", rating: 5, text: "Legal content is not easy to make engaging. The team simplified complex topics with clean visuals and accurate captions. We've received great feedback from clients." },
+      { id: 36, name: "Omar Haddad", channelName: "Organic Products Brand", channelLink: "", role: "Founder", rating: 4, text: "The product videos looked beautiful and authentic. Qureshi Edits understood our brand quickly and delivered content that felt warm and trustworthy." },
+      { id: 37, name: "Zoe Carter", channelName: "Kids Activity Brand", channelLink: "", role: "Co-founder", rating: 5, text: "They edited our kids' activity videos with care and creativity. The animations were fun but not distracting. Parents loved the final result." },
+      { id: 38, name: "Daniel Park", channelName: "SaaS Company", channelLink: "", role: "CEO", rating: 5, text: "Our demo videos used to feel long and technical. Qureshi Edits made them sharp, clear, and easy to follow. Demo requests increased within the first month." },
+      { id: 39, name: "Isla Morgan", channelName: "Wedding Planning Business", channelLink: "", role: "Owner", rating: 4, text: "The wedding highlight reels were emotional and beautifully paced. Qureshi Edits has a real eye for moments that matter. Our couples were thrilled." },
+      { id: 40, name: "Victor Alvarez", channelName: "Coaching Business", channelLink: "", role: "Head Coach", rating: 5, text: "They edited my coaching sessions into short, actionable clips. The captions and framing are excellent. My audience retention has improved across platforms." },
+      { id: 41, name: "Leila Nasser", channelName: "Interior Design Studio", channelLink: "", role: "Founder", rating: 4, text: "The room tour videos looked polished and inviting. Qureshi Edits paid attention to color, lighting, and pacing. It made our portfolio look much stronger." },
+      { id: 42, name: "Samuel Okafor", channelName: "Education Company", channelLink: "", role: "Program Director", rating: 5, text: "We needed 30+ educational videos delivered on a tight schedule. Qureshi Edits handled the workload professionally and maintained excellent quality throughout." },
+      { id: 43, name: "Tessa Nguyen", channelName: "Skincare Brand", channelLink: "", role: "Brand Manager", rating: 3, text: "The before-and-after edits were clean and effective. The team understood exactly how to present our product. Good work overall but communication could be faster during revisions." },
+      { id: 44, name: "Gabriel Costa", channelName: "Boat Dealership", channelLink: "", role: "Owner", rating: 3, text: "Our boat walkthrough videos needed a premium feel. Qureshi Edits delivered good edits but we had to request a few adjustments on pacing. Decent experience." },
+      { id: 45, name: "Amara Singh", channelName: "Apparel Brand", channelLink: "", role: "Founder", rating: 5, text: "The fashion edits were stylish, fast, and perfectly on trend. Qureshi Edits helped us create a consistent visual identity across every platform." },
+      { id: 46, name: "Oliver Grant", channelName: "Board Game Company", channelLink: "", role: "Publisher", rating: 2, text: "They edited our game tutorial videos with clear overlays but missed a few key rule explanations. Had to do significant back-and-forth to get it right. Average experience." },
+      { id: 47, name: "Maya Ellis", channelName: "Event Planning Company", channelLink: "", role: "Lead Planner", rating: 4, text: "From raw event footage to a polished highlight film, Qureshi Edits exceeded expectations. The final video felt emotional, elegant, and ready to share with clients." }
+    ];
+
+    // ============================================================
+    // SITE SETTINGS DEFAULT DATA
+    // ============================================================
+    const defaultSiteSettings = {
+      // Hero Section
+      heroHeadline: 'We don’t just edit videos.<br>We grow creator audiences.',
+      heroSubline: '2.5x average audience growth across YouTube, Instagram, and podcast clients within 6 months. 159 international creators trust us with 1,900+ videos produced.',
+      showreelUrl: 'https://www.youtube.com/embed/PF1tDpa_XFA?rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1',
+      showreelText: 'Showreel, 45 seconds',
+
+      // Trust Strip Stats (4 outcome metrics)
+      trustStats: [
+        { count: '159', label: 'Global Creator Clients', sub: 'Short-form creators, Long-form creators, TikTok creators, Broadcasters, Brands' },
+        { count: '1,900+', label: 'Videos Produced', sub: 'Long-form, Shorts, Reels & Podcasts' },
+        { count: '2.5X', label: 'Average Audience Growth', sub: 'Measured across clients within 6 months' },
+        { count: '500Hr+', label: 'Time Saved for Creators', sub: 'Editing hours returned to content and strategy' }
+      ],
+
+      // Agency Statistics (4 outcome metrics - for the animated counter section)
+      agencyStats: [
+        { count: 159, label: 'Global Creator Clients', suffix: '', sub: 'Short-form creators, Long-form creators, TikTok creators, Broadcasters, Brands' },
+        { count: 1900, label: 'Videos Produced', suffix: '+', sub: 'Across long-form, short-form & podcasts' },
+        { count: 2.5, label: 'Average Audience Growth', suffix: 'X', sub: 'Measured across clients within 6 months' },
+        { count: 500, label: 'Time Saved for Creators', suffix: 'Hr+', sub: 'Editing hours returned to content and strategy' }
+      ],
+
+      // Pricing
+      trialPrice: '$5',
+      trialDuration: '1-minute edit',
+
+      // Footer
+      footerTagline: 'Video editing agency for creators and businesses.',
+      footerCopyright: '© 2026 Qureshi Edits. All rights reserved.',
+
+      // Contact Info
+      email: 'hello.qureshiedits@gmail.com',
+      whatsapp: '919596362602',
+      whatsappUrl: 'https://wa.me/919596362602',
+
+      // FAQ Items
+      faq: [
+        { question: 'How fast can you deliver?', answer: 'We focus equally on BOTH long-form and short-form content.' },
+        { question: 'How do revisions work?', answer: 'Your project scope determines the number of included revision rounds (usually 1 to 4, as agreed upfront). After submitting feedback, revisions are typically turned around within 24–48 hours. Additional rounds beyond the agreed scope are charged at a transparent per-round rate.' },
+        { question: 'What do you need from me?', answer: 'All we need from you is your raw footage (shared via Google Drive, Dropbox, or Frame.io), a clear creative brief outlining your vision, and any reference videos that capture the style you want. That\'s it — our team then handles everything: scripting notes, cuts, pacing, sound design, captions, color grading, and final export.' },
+        { question: 'Who owns the final files?', answer: 'You do. You own 100% of every final video we deliver. We only use work samples (with your permission) in our portfolio to showcase our capabilities.' },
+        { question: 'Is my footage kept confidential?', answer: 'Absolutely. Your content is confidential. We sign NDAs upon request, never share raw footage, and delete source files after project delivery unless you ask us to keep them.' },
+        { question: 'How do I pay?', answer: 'We accept Bank Transfer (SWIFT/IBAN), UPI (India), Cryptocurrency (Bitcoin/BTC and Ethereum/ETH), and Others where confirmed in your quote. Invoices are sent via email and payment is due before project start.' },
+        { question: 'How much does it cost?', answer: 'Every project is custom-quoted based on length, complexity, turnaround, and revision needs. <a href="subscribe.html">Get our price list</a> for starting ranges, or <a href="custom-quote.html">request a custom quote</a> for your exact project.' },
+        { question: 'Do I need to pay for a trial first?', answer: 'We charge a small $5 fee for the trial. This is a test of our creativity, pacing, and quality. It filters out non-serious inquiries and allows us to dedicate real time to your test edit.' },
+        { question: 'How will this help my channel grow?', answer: 'We focus on retention, hook strength, and pacing to increase watch time and trigger the algorithm. Combined with our content strategy, our clients see an average of 2.5x audience growth.' },
+        { question: 'Do you understand my niche?', answer: 'Yes. We have worked with 159+ creators across short-form, long-form, TikTok, broadcast, and podcast channels. We match you with an editor who specifically understands your platform and niche.' }
+      ],
+
+      // Social Links
+      youtubeUrl: 'https://youtube.com/@qureshiedits',
+      instagramUrl: 'https://instagram.com/qureshiedits',
+      linkedinUrl: 'https://linkedin.com/company/qureshiedits',
+      twitterUrl: 'https://twitter.com/qureshiedits',
+
+      // Legal Pages Status
+      legalPages: [
+        { name: 'Privacy Policy', file: 'privacy-policy.html', status: 'Needs Lawyer Review', color: 'warning' },
+        { name: 'Terms & Conditions', file: 'terms.html', status: 'Needs Lawyer Review', color: 'warning' },
+        { name: 'Refund Policy', file: 'refund-policy.html', status: 'Needs Lawyer Review', color: 'warning' },
+        { name: 'Cookie Policy', file: 'cookie-policy.html', status: 'Needs Lawyer Review', color: 'warning' },
+        { name: 'Billing Policy', file: 'billing-policy.html', status: 'Needs Lawyer Review', color: 'warning' }
+      ],
+
+      // Video Categories (for portfolio multi-category support)
+      videoCategories: [
+        { value: 'long-form', label: 'Long-Form' },
+        { value: 'short-form', label: 'Short-Form' }
+      ]
+    };
+
+    // Session timeout - auto-logout after 30 minutes of inactivity
+    let sessionTimeout = null;
+    const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
+
+    function resetSessionTimer() {
+      clearTimeout(sessionTimeout);
+      sessionTimeout = setTimeout(() => {
+        console.log('[Admin] Session timeout - logging out due to inactivity');
+        logout();
+        alert('You have been logged out due to inactivity (30 minutes). Please log in again.');
+      }, SESSION_TIMEOUT_MS);
+    }
+
+    // Reset timer on user activity
+    ['click', 'keydown', 'touchstart', 'mousemove'].forEach(event => {
+      document.addEventListener(event, resetSessionTimer, { passive: true });
+    });
+
+    // Initialize session timer when panel is visible
+    const observer = new MutationObserver(() => {
+      if (!document.getElementById('admin-panel').classList.contains('hidden')) {
+        resetSessionTimer();
+      }
+    });
+    observer.observe(document.getElementById('admin-panel'), { attributes: true, attributeFilter: ['class'] });
+
+    // Debounce helper to prevent rapid-fire saves
+    const debounceTimers = {};
+    function debounce(fn, delay = 500) {
+      return function(...args) {
+        clearTimeout(debounceTimers[fn.name]);
+        debounceTimers[fn.name] = setTimeout(() => fn.apply(this, args), delay);
+      };
+    }
+
+    // Set button loading state helper
+    function setButtonLoading(btnId, isLoading) {
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.disabled = isLoading;
+        btn.dataset.originalText = btn.dataset.originalText || btn.textContent;
+        btn.textContent = isLoading ? 'Saving...' : btn.dataset.originalText;
+      }
+    }
+
+    // Login function — SERVER-SIDE AUTHENTICATION
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+      try {
+        const password = document.getElementById('admin-password').value;
+        const result = await apiPost('admin_auth_check', {
+          password_hash: await sha256(password)
+        });
+
+        if (result.success && result.data?.session_id) {
+          // Store session ID for future requests
+          currentSessionId = result.data.session_id;
+          localStorage.setItem('qe_session_id', currentSessionId) // QEIndexedDB.setItem('qe_session_id', currentSessionId);
+          localStorage.setItem('qe_admin_logged_in', 'true') // QEIndexedDB.setItem('qe_admin_logged_in', 'true');
+          localStorage.setItem('qe_session_expires', result.data.expires_at) // QEIndexedDB.setItem('qe_session_expires', result.data.expires_at);
+
+          document.getElementById('login-section').classList.add('hidden');
+          document.getElementById('admin-panel').classList.remove('hidden');
+          loadDashboard();
+        } else {
+          alert(result.message || 'Invalid credentials. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Login';
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        alert('Authentication failed. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    });
+
+    // Simple SHA-256 hash function for password hashing
+    async function sha256(str) {
+      const buffer = new TextEncoder().encode(str);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Handle authentication failures
+    function handleAuthFailure(message) {
+      currentSessionId = '';
+      localStorage.removeItem('qe_session_id') // QEIndexedDB.removeItem('qe_session_id');
+      localStorage.removeItem('qe_admin_logged_in') // QEIndexedDB.removeItem('qe_admin_logged_in');
+      localStorage.removeItem('qe_session_expires') // QEIndexedDB.removeItem('qe_session_expires');
+      document.getElementById('login-section').classList.remove('hidden');
+      document.getElementById('admin-panel').classList.add('hidden');
+      alert('⚠️ Authentication Failed: ' + (message || 'Please log in again.'));
+    }
+
+    // Logout function — also invalidates server session
+    async function logout() {
+      const sessionId = currentSessionId;
+      currentSessionId = '';
+      localStorage.removeItem('qe_session_id') // QEIndexedDB.removeItem('qe_session_id');
+      localStorage.removeItem('qe_admin_logged_in') // QEIndexedDB.removeItem('qe_admin_logged_in');
+      localStorage.removeItem('qe_session_expires') // QEIndexedDB.removeItem('qe_session_expires');
+
+      // Invalidate session on backend if we have one
+      if (sessionId) {
+        try {
+          await apiPost('admin_validate_session', { session_id: sessionId });
+        } catch(err) {}
+      }
+
+      document.getElementById('login-section').classList.remove('hidden');
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('admin-password').value = '';
+    }
+
+    // ============================================================
+    // SESSION VALIDATION ON PAGE LOAD
+    // ============================================================
+    async function validateExistingSession() {
+      const storedSessionId = // const val = await QEIndexedDB.getItem('qe_session_id'); localStorage.getItem('qe_session_id');
+      const sessionExpires = // const val = await QEIndexedDB.getItem('qe_session_expires'); localStorage.getItem('qe_session_expires');
+
+      if (!storedSessionId || !sessionExpires) {
+        return false;
+      }
+
+      // Check if session has expired locally
+      if (Date.now() > parseInt(sessionExpires)) {
+        localStorage.removeItem('qe_session_id') // QEIndexedDB.removeItem('qe_session_id');
+        localStorage.removeItem('qe_session_expires') // QEIndexedDB.removeItem('qe_session_expires');
+        localStorage.removeItem('qe_admin_logged_in') // QEIndexedDB.removeItem('qe_admin_logged_in');
+        return false;
+      }
+
+      // Validate session with backend
+      try {
+        const result = await apiPost('admin_validate_session', {
+          session_id: storedSessionId
+        });
+
+        if (result.success && result.result === 'success') {
+          currentSessionId = storedSessionId;
+          return true;
+        } else {
+          // Session invalid or expired - clear local storage
+          localStorage.removeItem('qe_session_id') // QEIndexedDB.removeItem('qe_session_id');
+          localStorage.removeItem('qe_session_expires') // QEIndexedDB.removeItem('qe_session_expires');
+          localStorage.removeItem('qe_admin_logged_in') // QEIndexedDB.removeItem('qe_admin_logged_in');
+          return false;
+        }
+      } catch (err) {
+        console.error('Session validation failed:', err);
+        return false;
+      }
+    }
+
+    // Check login status on page load (with session validation)
+    async function checkLoginStatus() {
+      // First try to validate existing session
+      const validSession = await validateExistingSession();
+
+      if (validSession) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        loadDashboard();
+      } else {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('admin-panel').classList.add('hidden');
+      }
+    }
+
+    // Load all admin data on panel open
+    async function loadDashboard() {
+      // Load videos
+      await loadVideos();
+
+      // Load case studies
+      await loadCaseStudies();
+
+      // Render reviews admin (shows reviews)
+      renderReviewsAdmin();
+
+      // Load site settings into form (also renders trust/agency stats, FAQ, legal pages)
+      loadSiteSettingsIntoForm();
+    }
+
+    // Format a subcategory slug or slug list for display (talking-head -> "Talking Head")
+    function formatSubcategory(subs) {
+      const list = Array.isArray(subs) ? subs : (subs ? [subs] : []);
+      return list.map(s => String(s).split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' ')).join(' · ');
+    }
+
+    // Load videos
+    async function loadVideos() {
+      let videos = await loadFromSheets('videos');
+      if (!videos) {
+        videos = [];
+      }
+      const videoList = document.getElementById('video-list');
+
+      videoList.innerHTML = videos.map(video => `
+        <div class="video-item">
+          <div class="video-item-info">
+            <h4>${QEUtils.escapeHtml(video.title)} <code style="background: rgba(37,99,235,0.15); color: var(--ice-cyan); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-family: monospace;">ID: ${QEUtils.escapeHtml(String(video.id))}</code></h4>
+            <div class="video-item-meta">
+              ${Array.isArray(video.categories) ? video.categories.map(c => `<span style="background: var(--electric-blue); color: white; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; margin-right: 0.25rem;">${c}</span>`).join(' ') : video.category}
+              ${video.subcategory ? ' > ' + formatSubcategory(Array.isArray(video.subcategory) ? video.subcategory : [video.subcategory]) : ''}
+            </div>
+          </div>
+          <div class="video-actions">
+            <button class="btn-icon" onclick="editVideo(${video.id})">✏️</button>
+            <button class="btn-icon" onclick="deleteVideo(${video.id})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Refresh the homepage video picker with current videos + saved selection
+      await renderHomepageVideoPicker();
+    }
+
+    // Add video
+    document.getElementById('add-video-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('add-video-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+      try {
+      // Get selected main category (radio - exactly one)
+      const mainCategoryInput = document.querySelector('input[name="video-categories"]:checked');
+      if (!mainCategoryInput) {
+        alert('Please select exactly one main category (Short-Form or Long-Form).');
+        return;
+      }
+      const mainCategory = mainCategoryInput.value;
+
+      // Get selected subcategories (multiple select)
+      const subcategorySelect = document.getElementById('video-subcategory');
+      const selectedSubcategories = Array.from(subcategorySelect.selectedOptions).map(opt => opt.value);
+
+      if (selectedSubcategories.length === 0) {
+        alert('Please select at least one subcategory.');
+        return;
+      }
+
+      // Normalize video link to embed URL (supports YouTube, Vimeo, Wistia, direct files)
+      const rawLink = document.getElementById('video-link').value.trim();
+      const embedUrl = QEUtils.buildVideoEmbedHtml ? QEUtils.buildVideoEmbedHtml(rawLink) : rawLink;
+
+      // -- LIVE VALIDATION AND PREVIEW --
+      const linkInput = document.getElementById('video-link');
+      const previewError = document.getElementById('link-preview-error');
+      const previewContainer = document.getElementById('link-preview-container');
+
+      function updatePreview() {
+        const val = linkInput.value.trim();
+        if (!val) {
+          previewError.style.display = 'none';
+          previewContainer.innerHTML = '';
+          return;
+        }
+        if (!QEUtils.parseVideoUrl) {
+          previewError.textContent = 'Preview not supported.';
+          previewError.style.display = 'block';
+          previewContainer.innerHTML = '';
+          return;
+        }
+        const parsed = QEUtils.parseVideoUrl(val);
+        if (parsed.error) {
+          previewError.textContent = parsed.error;
+          previewError.style.display = 'block';
+          previewContainer.innerHTML = '';
+          return;
+        }
+        previewError.style.display = 'none';
+        previewContainer.innerHTML = QEUtils.buildVideoCard(val, { title: '', orientation: parsed.orientation || 'horizontal' });
+      }
+
+      linkInput.addEventListener('input', updatePreview);
+      updatePreview();
+
+      // -- END LIVE PREVIEW CODE --
+
+      // Continue with existing save handler logic...
+
+      // Load current videos
+      let videos = await loadFromSheets('videos');
+      if (!videos) videos = [];
+
+      const newVideo = {
+        id: Date.now(),
+        title: document.getElementById('video-title').value,
+        categories: [mainCategory],
+        subcategory: selectedSubcategories,
+        thumbnail: document.getElementById('video-thumbnail').value,
+        tags: document.getElementById('video-tags').value.split(',').map(t => t.trim()).filter(t => t),
+        link: embedUrl,
+        youtube_url: embedUrl
+      };
+      videos.push(newVideo);
+      setButtonLoading('add-video-btn', true);
+      try {
+        await saveToSheets('videos', videos);
+        localStorage.setItem('qe_videos', JSON.stringify(videos) // QEIndexedDB.setItem('qe_videos', JSON.stringify(videos));
+        document.dispatchEvent(new CustomEvent('qe:data-synced'));
+
+        // Log activity
+        logActivity(`Added video: ${newVideo.title} (Category: ${mainCategory}, Subcategories: ${selectedSubcategories.join(', ')})`);
+
+        // Reset form
+        e.target.reset();
+        loadVideos();
+        alert('Video added successfully!');
+      } finally {
+        setButtonLoading('add-video-btn', false);
+      }
+    });
+
+    // Add a new subcategory option to the video form
+    document.getElementById('add-subcategory-btn')?.addEventListener('click', () => {
+      const input = document.getElementById('new-subcategory');
+      const name = (input.value || '').trim();
+      if (!name) {
+        alert('Please type a subcategory name first.');
+        return;
+      }
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const select = document.getElementById('video-subcategory');
+      if (!Array.from(select.options).some(o => o.value === slug)) {
+        const opt = document.createElement('option');
+        opt.value = slug;
+        opt.textContent = name;
+        select.appendChild(opt);
+      }
+      // Pre-select the new subcategory
+      Array.from(select.options).forEach(o => { if (o.value === slug) o.selected = true; });
+      input.value = '';
+    });
+
+    // Edit video
+    async function editVideo(id) {
+      let videos = await loadFromSheets('videos');
+      if (!videos) videos = [];
+      const video = videos.find(v => v.id === id);
+      if (video) {
+        document.getElementById('video-title').value = video.title;
+
+        // Set main category radio
+        const mainCategory = Array.isArray(video.categories) ? video.categories[0] : (video.category || 'short-form');
+        const radio = document.querySelector(`input[name="video-categories"][value="${mainCategory}"]`);
+        if (radio) radio.checked = true;
+
+        // Set subcategories (multi-select) — create options for any custom subcategories not in the fixed list
+        const subcats = Array.isArray(video.subcategory) ? video.subcategory : (video.subcategory ? [video.subcategory] : []);
+        const subcategorySelect = document.getElementById('video-subcategory');
+        subcats.forEach(s => {
+          if (!Array.from(subcategorySelect.options).some(o => o.value === s)) {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = String(s).split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' ');
+            subcategorySelect.appendChild(opt);
+          }
+        });
+        Array.from(subcategorySelect.options).forEach(opt => {
+          opt.selected = subcats.includes(opt.value);
+        });
+
+        document.getElementById('video-thumbnail').value = video.thumbnail || '';
+        document.getElementById('video-tags').value = (video.tags || []).join(', ');
+        document.getElementById('video-link').value = video.youtube_url || video.link || '';
+
+        // Remove old video
+        const index = videos.findIndex(v => v.id === id);
+        videos.splice(index, 1);
+        await saveToSheets('videos', videos);
+        localStorage.setItem('qe_videos', JSON.stringify(videos) // QEIndexedDB.setItem('qe_videos', JSON.stringify(videos));
+
+        // Scroll to form
+        document.getElementById('add-video-form').scrollIntoView({ behavior: 'smooth' });
+        alert('Edit the video details and click "Add Video" to save changes.');
+      }
+    }
+
+    // Delete video
+    async function deleteVideo(id) {
+      if (confirm('Are you sure you want to delete this video?')) {
+        let videos = await loadFromSheets('videos');
+        if (!videos) videos = [];
+        const filtered = videos.filter(v => v.id !== id);
+        await saveToSheets('videos', filtered);
+        localStorage.setItem('qe_videos', JSON.stringify(filtered) // QEIndexedDB.setItem('qe_videos', JSON.stringify(filtered));
+        logActivity(`Deleted video with ID: ${id}`);
+        loadVideos();
+        alert('Video deleted successfully!');
+      }
+    }
+
+    // Add / Edit Case Study
+    document.getElementById('add-case-study-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('add-case-study-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+      let caseStudies = await loadFromSheets('case_studies');
+      if (!caseStudies) caseStudies = [];
+      const newCS = {
+        id: Date.now(),
+        title: document.getElementById('cs-title').value,
+        clientType: document.getElementById('cs-client-type').value,
+        description: document.getElementById('cs-description').value,
+        resultBefore: document.getElementById('cs-result-before').value,
+        resultAfter: document.getElementById('cs-result-after').value,
+        percentage: document.getElementById('cs-percentage').value,
+        imageUrl: document.getElementById('cs-images').value,
+        clientQuote: document.getElementById('cs-client-quote').value,
+        published: document.getElementById('cs-published').checked
+      };
+      caseStudies.push(newCS);
+      await saveToSheets('case_studies', caseStudies);
+      localStorage.setItem('qe_case_studies', JSON.stringify(caseStudies) // QEIndexedDB.setItem('qe_case_studies', JSON.stringify(caseStudies));
+      logActivity(`Added case study: ${newCS.title}`);
+      e.target.reset();
+      document.getElementById('cs-published').checked = true;
+      loadCaseStudies();
+      alert('Case study saved successfully!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Case Study';
+      }
+    });
+
+    // Load Case Studies in Admin Panel
+    async function loadCaseStudies() {
+      let caseStudies = await loadFromSheets('case_studies');
+      if (!caseStudies) caseStudies = [];
+      const csList = document.getElementById('case-study-list');
+      if (!csList) return;
+
+      if (caseStudies.length === 0) {
+        csList.innerHTML = '<p style="color: var(--cool-silver); font-size: 0.9rem;">No case studies created yet.</p>';
+        return;
+      }
+
+      csList.innerHTML = caseStudies.map(cs => `
+        <div class="video-item">
+          <div class="video-item-info">
+            <h4>${QEUtils.escapeHtml(cs.title)} ${cs.published ? '🟢 [Published]' : '🔴 [Draft]'}</h4>
+            <div class="video-item-meta">${QEUtils.escapeHtml(cs.clientType || 'General')} | ${QEUtils.escapeHtml(cs.percentage || 'Results attached')}</div>
+          </div>
+          <div class="video-actions">
+            <button class="btn-icon" onclick="togglePublishCaseStudy(${cs.id})">${cs.published ? 'Unpublish' : 'Publish'}</button>
+            <button class="btn-icon" onclick="deleteCaseStudy(${cs.id})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toggle publish case study
+    async function togglePublishCaseStudy(id) {
+      setButtonLoading('save-cs-btn', true);
+      let caseStudies = await loadFromSheets('case_studies');
+      if (!caseStudies) caseStudies = [];
+      const cs = caseStudies.find(c => c.id === id);
+      if (cs) {
+        cs.published = !cs.published;
+        await saveToSheets('case_studies', caseStudies);
+        localStorage.setItem('qe_case_studies', JSON.stringify(caseStudies) // QEIndexedDB.setItem('qe_case_studies', JSON.stringify(caseStudies));
+        logActivity(`Toggled publish for case study: ${cs.title} (Now ${cs.published ? 'Published' : 'Unpublished'})`);
+        loadCaseStudies();
+      }
+      setButtonLoading('save-cs-btn', false);
+    }
+
+// Delete case study
+    async function deleteCaseStudy(id) {
+      if (confirm('Are you sure you want to delete this case study?')) {
+        setButtonLoading('save-cs-btn', true);
+        let caseStudies = await loadFromSheets('case_studies');
+        if (!caseStudies) caseStudies = [];
+        const filtered = caseStudies.filter(c => c.id !== id);
+        await saveToSheets('case_studies', filtered);
+        localStorage.setItem('qe_case_studies', JSON.stringify(filtered) // QEIndexedDB.setItem('qe_case_studies', JSON.stringify(filtered));
+        logActivity(`Deleted case study with ID: ${id}`);
+        setButtonLoading('save-cs-btn', false);
+        loadCaseStudies();
+      }
+    }
+
+    document.getElementById('save-cs-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-cs-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        let caseStudies = await loadFromSheets('case_studies');
+        if (!caseStudies) caseStudies = [];
+      // Update any pending changes from the DOM
+      const inputs = document.querySelectorAll('#case-study-list [data-index]');
+      if (inputs.length > 0) {
+        inputs.forEach(input => {
+          const index = parseInt(input.dataset.index);
+          const field = input.dataset.field;
+          let value = input.value;
+          if (field === 'published') {
+            value = input.checked;
+          }
+          if (index < caseStudies.length) {
+            caseStudies[index][field] = value;
+          }
+        });
+      }
+      await saveToSheets('case_studies', caseStudies);
+      localStorage.setItem('qe_case_studies', JSON.stringify(caseStudies) // QEIndexedDB.setItem('qe_case_studies', JSON.stringify(caseStudies));
+      logActivity('Saved case studies');
+      alert('Case studies saved successfully!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Case Studies';
+      }
+    });
+
+    document.getElementById('save-reviews-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-reviews-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        let reviews = await getReviews();
+      // Update any pending changes from the DOM
+      const inputs = document.querySelectorAll('#review-list [data-id]');
+      if (inputs.length > 0) {
+        inputs.forEach(input => {
+          const id = parseInt(input.dataset.id);
+          const field = input.dataset.field;
+          if (field === 'published') {
+            reviews[id].published = input.checked;
+          } else {
+            reviews[id][field] = input.value;
+          }
+        });
+      }
+      await saveReviews(reviews);
+      alert('Reviews saved successfully!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Reviews';
+      }
+    });
+
+    // --- Reviews Management ---
+    // defaultReviews defined at top of script (line ~398)
+
+    async function getReviews() {
+      let reviews = await loadFromSheets('reviews');
+      if (!reviews) reviews = defaultReviews;
+      return reviews;
+    }
+
+    async function saveReviews(reviews) {
+      await saveToSheets('reviews', reviews);
+      localStorage.setItem('qe_reviews', JSON.stringify(reviews) // QEIndexedDB.setItem('qe_reviews', JSON.stringify(reviews));
+      logActivity(`Saved ${reviews.length} reviews`);
+    }
+
+    function renderStars(rating) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += i <= rating ? '★' : '☆';
+      }
+      return `<span style="color: #F59E0B;">${html}</span>`;
+    }
+
+    function renderReviewsAdmin() {
+      const container = document.getElementById('review-list');
+      if (!container) return;
+      getReviews().then(reviews => {
+        if (reviews.length === 0) {
+          container.innerHTML = '<p style="color: var(--cool-silver);">No reviews yet.</p>';
+          return;
+        }
+        container.innerHTML = reviews.map(r => `
+          <div class="video-item" style="flex-direction: column; align-items: stretch; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong style="color: var(--soft-white);">${QEUtils.escapeHtml(r.name)}</strong>
+              <span>${renderStars(r.rating)} (${r.rating}/5)</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--cool-silver); margin-bottom: 0.5rem;">
+              ${QEUtils.escapeHtml(r.role || '')} | ${QEUtils.escapeHtml(r.channelName || '')}
+            </div>
+            <div style="background: var(--midnight-ink); padding: 0.75rem; border-radius: 6px; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--cool-silver);">
+              "${QEUtils.escapeHtml(r.text)}"
+            </div>
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+              <button class="btn-admin secondary" onclick="editReview(${r.id})" style="padding: 0.5rem 1rem; font-size: 0.85rem;">✏️ Edit</button>
+              <button class="btn-icon" onclick="deleteReview(${r.id})" title="Delete">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    async function editReview(id) {
+      let reviews = await getReviews();
+      const review = reviews.find(r => r.id === id);
+      if (!review) return;
+
+      const newName = prompt('Enter name:', review.name);
+      if (newName === null) return;
+      const newChannel = prompt('Enter channel name:', review.channelName || '');
+      if (newChannel === null) return;
+      const newLink = prompt('Enter YouTube link (optional):', review.channelLink || '');
+      if (newLink === null) return;
+
+      let newRating = parseInt(prompt('Enter rating (1-5):', review.rating));
+      if (isNaN(newRating) || newRating < 1 || newRating > 5) {
+        alert('Invalid rating.');
+        return;
+      }
+      const newRole = prompt('Enter role (e.g., YouTube creator, Founder, Marketing Director):', review.role || '');
+      if (newRole === null) return;
+      const newText = prompt('Enter review text:', review.text);
+      if (newText === null) return;
+
+      review.name = newName.trim();
+      review.channelName = newChannel.trim();
+      review.channelLink = newLink.trim().replace(/^https?:\/\/(www\.)?youtube\.com\/@/, 'https://youtube.com/@').replace(/^https?:\/\/(www\.)?youtube\.com\/channel\//, 'https://youtube.com/channel/');
+      review.role = newRole.trim();
+      review.rating = newRating;
+      review.text = newText.trim();
+
+      await saveReviews(reviews);
+      renderReviewsAdmin();
+    }
+
+    async function deleteReview(id) {
+      if (!confirm('Delete this review?')) return;
+      let reviews = await getReviews();
+      reviews = reviews.filter(r => r.id !== id);
+      await saveReviews(reviews);
+      renderReviewsAdmin();
+    }
+
+    // Log activity
+    async function logActivity(message) {
+      let activities = await loadFromSheets('activity');
+      if (!activities) activities = [];
+
+      // Add new activity
+      activities.push({
+        timestamp: new Date().toISOString(),
+        message: message
+      });
+
+      // Rotate: keep only last 100 entries to prevent localStorage bloat
+      if (activities.length > 100) {
+        activities = activities.slice(-100);
+      }
+
+      await saveToSheets('activity', activities);
+      localStorage.setItem('qe_activity', JSON.stringify(activities) // QEIndexedDB.setItem('qe_activity', JSON.stringify(activities));
+      loadActivityLog();
+    }
+
+    // Load activity log
+    async function loadActivityLog() {
+      let activities = await loadFromSheets('activity');
+      if (!activities) activities = [];
+      const activityLog = document.getElementById('activity-log');
+      if (!activityLog) return;
+      const recent = activities.slice(-10).reverse();
+
+      if (recent.length === 0) {
+        activityLog.innerHTML = 'No recent activity.';
+        return;
+      }
+
+      activityLog.innerHTML = recent.map(activity => {
+        const date = new Date(activity.timestamp);
+        return `<div style="margin-bottom: 0.5rem;">[${date.toLocaleString()}] ${QEUtils.escapeHtml(activity.message)}</div>`;
+      }).join('');
+    }
+
+    // Track page view
+    async function trackPageView(page) {
+      let metrics = await loadFromSheets('metrics');
+      if (!metrics) metrics = { visitors: 0, leads: 0, subscribers: 0 };
+      metrics.visitors = (metrics.visitors || 0) + 1;
+      await saveToSheets('metrics', metrics);
+      localStorage.setItem('qe_metrics', JSON.stringify(metrics) // QEIndexedDB.setItem('qe_metrics', JSON.stringify(metrics));
+      logActivity(`Page view: ${page}`);
+    }
+
+    // Check login status on page load (with session validation)
+    async function checkLoginStatus() {
+      // First try to validate existing session
+      const validSession = await validateExistingSession();
+
+      if (validSession) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        loadDashboard();
+      } else {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('admin-panel').classList.add('hidden');
+      }
+    }
+
+    // Run login status check on page load
+    checkLoginStatus();
+
+    // Issue Review Code form handler
+    document.getElementById('issue-code-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = this;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn.disabled) return; // Prevent double-click
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Generating...';
+      try {
+      const resultDiv = document.getElementById('issue-code-result');
+
+      const clientName = document.getElementById('ic-client-name').value.trim();
+      const clientEmail = document.getElementById('ic-client-email').value.trim();
+      const projectDetails = document.getElementById('ic-project-details').value.trim();
+
+      if (!clientName || !clientEmail || !projectDetails) {
+        alert('Please fill in all fields.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '📨 Generate & Send Code';
+        return;
+      }
+
+      const formData = {
+        form_type: 'issue_review_code',
+        timestamp: new Date().toISOString(),
+        client_name: clientName,
+        client_email: clientEmail,
+        project_details: projectDetails
+      };
+
+      try {
+        const scriptUrl = QEConfig?.forms?.scriptUrl;
+        const response = await fetch(scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          resultDiv.style.display = 'block';
+          resultDiv.innerHTML = `
+            <strong style="color: var(--ice-cyan);">✅ Code Issued Successfully!</strong><br><br>
+            <strong>Code:</strong> <code style="background: var(--midnight-ink); padding: 0.5rem; border-radius: 4px; display: inline-block; margin: 0.5rem 0;">${result.code}</code><br>
+            <strong>Review Link:</strong> <a href="${result.link}" target="_blank" style="color: var(--electric-blue);">${result.link}</a><br><br>
+            <small style="color: var(--cool-silver);">Email sent to ${clientEmail}. Copy the code/link to share manually if needed.</small>
+          `;
+          form.reset();
+        } else {
+          throw new Error(result.error || 'Failed to issue code');
+        }
+      } catch (err) {
+        console.error('Issue code error:', err);
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `<strong style="color: #ef4444;">❌ Error:</strong> ${err.message}. Please try again.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '📨 Generate & Send Code';
+      }
+    });
+
+    // ============================================================
+    // SITE SETTINGS MANAGEMENT
+    // ============================================================
+    async function getSiteSettings() {
+      let settings = await loadFromSheets('site_settings');
+      if (!settings) {
+        settings = defaultSiteSettings;
+      }
+      // One-time migration: convert legacy "2.5%" display stats (count 250, divide 100) to 2.5X
+      const migrateStats = (stats) => (Array.isArray(stats) ? stats.map(s =>
+        (s.count === 250 && s.divide === 100 && s.suffix === '%')
+          ? { count: 2.5, label: s.label, suffix: 'X', sub: s.sub }
+          : s
+      ) : stats);
+      settings.agencyStats = migrateStats(settings.agencyStats);
+      settings.trustStats = migrateStats(settings.trustStats);
+      return settings;
+    }
+
+    async function saveSiteSettings(settings) {
+      await saveToSheets('site_settings', settings);
+      localStorage.setItem('qe_site_settings', JSON.stringify(settings) // QEIndexedDB.setItem('qe_site_settings', JSON.stringify(settings));
+      logActivity('Updated site settings');
+    }
+
+    async function renderTrustStatsAdmin() {
+      const container = document.getElementById('trust-stats-list');
+      if (!container) return;
+      const settings = await getSiteSettings();
+      container.innerHTML = settings.trustStats.map((s, i) => `
+        <div class="video-item" style="margin-bottom: 1rem;">
+          <div style="flex: 1;">
+            <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.count)}" data-index="${i}" data-field="count" style="margin-bottom: 0.5rem;" placeholder="Count (e.g., 159 or 1,900+)" />
+            <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.label)}" data-index="${i}" data-field="label" style="margin-bottom: 0.5rem;" placeholder="Label (e.g., Global Creator Clients)" />
+            <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.sub || '')}" data-index="${i}" data-field="sub" placeholder="Subtitle" />
+          </div>
+          <button class="btn-icon" onclick="removeTrustStat(${i})" title="Remove">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    async function removeTrustStat(index) {
+      if (!confirm('Are you sure you want to remove this trust stat?')) return;
+      let settings = await getSiteSettings();
+      if (settings.trustStats.length <= 1) {
+        alert('You must have at least one trust stat.');
+        return;
+      }
+      settings.trustStats.splice(index, 1);
+      await saveSiteSettings(settings);
+      renderTrustStatsAdmin();
+    }
+
+    async function renderAgencyStatsAdmin() {
+      const container = document.getElementById('agency-stats-list');
+      if (!container) return;
+      const settings = await getSiteSettings();
+      container.innerHTML = settings.agencyStats.map((s, i) => `
+        <div class="video-item" style="margin-bottom: 1rem;">
+          <div style="flex: 1;">
+            <input type="number" step="any" class="form-control" value="${s.count}" data-index="${i}" data-field="count" style="margin-bottom: 0.5rem;" placeholder="Number" />
+            <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.label)}" data-index="${i}" data-field="label" style="margin-bottom: 0.5rem;" placeholder="Label (e.g., Videos Created)" />
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.suffix || '')}" data-index="${i}" data-field="suffix" style="width: 80px;" placeholder="Suffix" />
+              <input type="text" class="form-control" value="${QEUtils.escapeHtml(s.sub || '')}" data-index="${i}" data-field="sub" placeholder="Subtitle" />
+            </div>
+          </div>
+          <button class="btn-icon" onclick="removeAgencyStat(${i})" title="Remove">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    async function removeAgencyStat(index) {
+      if (!confirm('Are you sure you want to remove this statistic?')) return;
+      let settings = await getSiteSettings();
+      if (settings.agencyStats.length <= 1) {
+        alert('You must have at least one statistic.');
+        return;
+      }
+      settings.agencyStats.splice(index, 1);
+      await saveSiteSettings(settings);
+      renderAgencyStatsAdmin();
+    }
+
+    async function renderFAQAdmin() {
+      const container = document.getElementById('faq-list');
+      if (!container) return;
+      const settings = await getSiteSettings();
+      container.innerHTML = settings.faq.map((f, i) => `
+        <div class="video-item" style="flex-direction: column; align-items: stretch; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <strong style="color: var(--soft-white);">${QEUtils.escapeHtml(f.question)}</strong>
+            <button class="btn-icon" onclick="removeFAQ(${i})" title="Remove">🗑️</button>
+          </div>
+          <textarea class="form-control" data-index="${i}" data-field="answer" rows="3" placeholder="Answer...">${QEUtils.escapeHtml(f.answer)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    async function removeFAQ(index) {
+      if (!confirm('Are you sure you want to remove this FAQ?')) return;
+      let settings = await getSiteSettings();
+      settings.faq.splice(index, 1);
+      await saveSiteSettings(settings);
+      renderFAQAdmin();
+    }
+
+    async function renderLegalPagesAdmin() {
+      const container = document.getElementById('legal-pages-status');
+      if (!container) return;
+      const settings = await getSiteSettings();
+      const statusColors = { 'Ready': '#22c55e', 'Needs Lawyer Review': '#f59e0b', 'Draft': '#64748b' };
+      container.innerHTML = settings.legalPages.map((p, i) => `
+        <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--midnight-ink); border-radius: 6px; margin-bottom: 0.5rem;">
+          <span style="flex: 1; font-weight: 600;">${QEUtils.escapeHtml(p.name)}</span>
+          <span style="color: var(--cool-silver); font-size: 0.85rem;">${QEUtils.escapeHtml(p.file)}</span>
+          <select class="form-control" data-index="${i}" data-field="status" style="width: 180px; background: var(--midnight-ink);">
+            <option value="Ready" ${p.status === 'Ready' ? 'selected' : ''}>Ready</option>
+            <option value="Needs Lawyer Review" ${p.status === 'Needs Lawyer Review' ? 'selected' : ''}>Needs Lawyer Review</option>
+            <option value="Draft" ${p.status === 'Draft' ? 'selected' : ''}>Draft</option>
+          </select>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: ${statusColors[p.status] || statusColors['Draft']};"></span>
+        </div>
+      `).join('');
+    }
+
+    async function loadSiteSettingsIntoForm() {
+      const settings = await getSiteSettings();
+
+      // Hero
+      document.getElementById('site-hero-headline').value = settings.heroHeadline || '';
+      document.getElementById('site-hero-subline').value = settings.heroSubline || '';
+      document.getElementById('site-showreel-url').value = settings.showreelUrl || '';
+      document.getElementById('site-showreel-text').value = settings.showreelText || '';
+
+      // Pricing
+      document.getElementById('site-trial-price').value = settings.trialPrice || '$5';
+      document.getElementById('site-trial-duration').value = settings.trialDuration || '1-minute edit';
+
+      // Footer
+      document.getElementById('site-footer-tagline').value = settings.footerTagline || '';
+      document.getElementById('site-footer-copyright').value = settings.footerCopyright || '';
+
+      // Contact
+      document.getElementById('site-email').value = settings.email || '';
+      document.getElementById('site-whatsapp').value = settings.whatsapp || '';
+      document.getElementById('site-whatsapp-url').value = settings.whatsappUrl || '';
+
+      // Social Links
+      document.getElementById('site-youtube-url').value = settings.youtubeUrl || '';
+      document.getElementById('site-instagram-url').value = settings.instagramUrl || '';
+      document.getElementById('site-linkedin-url').value = settings.linkedinUrl || '';
+      document.getElementById('site-twitter-url').value = settings.twitterUrl || '';
+
+      // Render dynamic lists
+      await renderTrustStatsAdmin();
+      await renderAgencyStatsAdmin();
+      await renderFAQAdmin();
+      await renderLegalPagesAdmin();
+    }
+
+    async function saveAllSiteSettings() {
+      const settings = await getSiteSettings();
+
+      // Hero
+      settings.heroHeadline = document.getElementById('site-hero-headline').value;
+      settings.heroSubline = document.getElementById('site-hero-subline').value;
+      settings.showreelUrl = document.getElementById('site-showreel-url').value;
+      settings.showreelText = document.getElementById('site-showreel-text').value;
+
+      // Pricing
+      settings.trialPrice = document.getElementById('site-trial-price').value;
+      settings.trialDuration = document.getElementById('site-trial-duration').value;
+
+      // Footer
+      settings.footerTagline = document.getElementById('site-footer-tagline').value;
+      settings.footerCopyright = document.getElementById('site-footer-copyright').value;
+
+      // Contact
+      settings.email = document.getElementById('site-email').value;
+      settings.whatsapp = document.getElementById('site-whatsapp').value;
+      settings.whatsappUrl = document.getElementById('site-whatsapp-url').value;
+
+      // Social Links
+      settings.youtubeUrl = document.getElementById('site-youtube-url').value;
+      settings.instagramUrl = document.getElementById('site-instagram-url').value;
+      settings.linkedinUrl = document.getElementById('site-linkedin-url').value;
+      settings.twitterUrl = document.getElementById('site-twitter-url').value;
+
+      // Homepage Video Selections (from the checkbox picker)
+      const homepagePicker = document.getElementById('homepage-video-picker');
+      if (homepagePicker) {
+        settings.homepageVideoIds = Array.from(homepagePicker.querySelectorAll('input[type="checkbox"]:checked'))
+          .map(cb => cb.dataset.id)
+          .slice(0, 6);  // Max 6 videos
+      }
+
+      // Trust Stats
+      const trustInputs = document.querySelectorAll('#trust-stats-list [data-index]');
+      trustInputs.forEach(input => {
+        const index = parseInt(input.dataset.index);
+        const field = input.dataset.field;
+        settings.trustStats[index][field] = input.value;
+      });
+
+      // Agency Stats
+      const agencyInputs = document.querySelectorAll('#agency-stats-list [data-index]');
+      agencyInputs.forEach(input => {
+        const index = parseInt(input.dataset.index);
+        const field = input.dataset.field;
+        let value = input.value;
+        if (field === 'count') value = parseFloat(value) || 0;
+        settings.agencyStats[index][field] = value;
+      });
+
+      // FAQ
+      const faqInputs = document.querySelectorAll('#faq-list [data-index]');
+      faqInputs.forEach(input => {
+        const index = parseInt(input.dataset.index);
+        const field = input.dataset.field;
+        settings.faq[index][field] = input.value;
+      });
+
+      // Legal Pages
+      const legalInputs = document.querySelectorAll('#legal-pages-status [data-index]');
+      legalInputs.forEach(input => {
+        const index = parseInt(input.dataset.index);
+        const field = input.dataset.field;
+        settings.legalPages[index][field] = input.value;
+      });
+
+      await saveSiteSettings(settings);
+      alert('All site settings saved successfully!');
+    }
+
+    // Render the checkbox picker for choosing homepage videos (max 6)
+    async function renderHomepageVideoPicker() {
+      const picker = document.getElementById('homepage-video-picker');
+      if (!picker) return;
+      const videos = await loadFromSheets('videos') || [];
+      const settings = await getSiteSettings();
+      const savedIds = Array.isArray(settings.homepageVideoIds) ? settings.homepageVideoIds.map(String) : [];
+
+      if (videos.length === 0) {
+        picker.innerHTML = '<p style="color: var(--cool-silver); font-size: 0.85rem;">No videos yet. Add videos in the "Manage Videos" section above first.</p>';
+        return;
+      }
+
+      picker.innerHTML = videos.map(v => `
+        <label style="display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: var(--midnight-ink); border: 1px solid var(--border-dark); border-radius: 6px; cursor: pointer;">
+          <input type="checkbox" data-id="${String(v.id)}" ${savedIds.includes(String(v.id)) ? 'checked' : ''} style="accent-color: var(--electric-blue); width: 18px; height: 18px; flex-shrink: 0;" />
+          <span style="flex: 1; min-width: 0;">
+            <strong style="color: var(--soft-white); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${QEUtils.escapeHtml(v.title)}</strong>
+            <small style="color: var(--cool-silver); font-size: 0.7rem; font-family: monospace;">ID: ${String(v.id)}</small>
+          </span>
+        </label>
+      `).join('');
+
+      picker.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checked = Array.from(picker.querySelectorAll('input[type="checkbox"]:checked'));
+          if (checked.length > 6) {
+            cb.checked = false;
+            alert('You can select up to 6 videos for the homepage.');
+          }
+        });
+      });
+    }
+
+    // Event listener for Save Homepage Videos button
+    document.getElementById('save-homepage-videos')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-homepage-videos');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+      const picker = document.getElementById('homepage-video-picker');
+      if (!picker) return;
+
+      const videoIds = Array.from(picker.querySelectorAll('input[type="checkbox"]:checked'))
+        .map(cb => cb.dataset.id)
+        .slice(0, 6);
+
+      const settings = await getSiteSettings();
+      settings.homepageVideoIds = videoIds;
+      await saveSiteSettings(settings);
+      alert(`Homepage selection saved! ${videoIds.length} video(s) will appear in the homepage "Our Work" section.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Homepage Videos';
+      }
+    });
+
+    // Event listeners for Site Settings buttons
+    document.getElementById('save-trust-stats-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-trust-stats-btn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const settings = await getSiteSettings();
+        const trustInputs = document.querySelectorAll('#trust-stats-list [data-index]');
+        trustInputs.forEach(input => {
+          const index = parseInt(input.dataset.index);
+          const field = input.dataset.field;
+          settings.trustStats[index][field] = input.value;
+        });
+        await saveSiteSettings(settings);
+        alert('Trust strip stats saved!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Trust Strip Stats';
+      }
+    });
+
+    document.getElementById('save-agency-stats-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-agency-stats-btn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const settings = await getSiteSettings();
+        const agencyInputs = document.querySelectorAll('#agency-stats-list [data-index]');
+        agencyInputs.forEach(input => {
+          const index = parseInt(input.dataset.index);
+          const field = input.dataset.field;
+          let value = input.value;
+          if (field === 'count') value = parseFloat(value) || 0;
+          settings.agencyStats[index][field] = value;
+        });
+        await saveSiteSettings(settings);
+        alert('Agency statistics saved!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Agency Statistics';
+      }
+    });
+
+    document.getElementById('add-faq-btn')?.addEventListener('click', async () => {
+      const settings = await getSiteSettings();
+      settings.faq.push({ question: 'New Question', answer: 'New answer here...' });
+      await saveSiteSettings(settings);
+      renderFAQAdmin();
+    });
+
+    document.getElementById('save-faq-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('save-faq-btn');
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const settings = await getSiteSettings();
+        const faqInputs = document.querySelectorAll('#faq-list [data-index]');
+        faqInputs.forEach(input => {
+          const index = parseInt(input.dataset.index);
+          const field = input.dataset.field;
+          settings.faq[index][field] = input.value;
+        });
+        await saveSiteSettings(settings);
+        alert('FAQ saved!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save FAQ';
+      }
+    });
+
+    document.getElementById('save-all-site-settings')?.addEventListener('click', saveAllSiteSettings);
+
+    // Showreel management functions
+    async function loadShowreel() {
+      const settings = await getSiteSettings();
+      const showreelUrl = settings.showreelUrl || '';
+      const showreelText = settings.showreelText || 'Showreel, 45 seconds';
+
+      document.getElementById('showreel-url').value = showreelUrl;
+      document.getElementById('showreel-text').value = showreelText;
+
+      if (showreelUrl) {
+        document.getElementById('current-showreel').style.display = 'block';
+        document.getElementById('showreel-preview').src = showreelUrl;
+        document.getElementById('showreel-preview-text').textContent = showreelText;
+      } else {
+        document.getElementById('current-showreel').style.display = 'none';
+      }
+    }
+
+    async function saveShowreel(url, text) {
+      const settings = await getSiteSettings();
+      // Normalize any YouTube URL (watch/youtu.be/shorts/embed) into a proper
+      // embed URL with autoplay+mute so the homepage showreel always auto-plays.
+      const normalized = window.QEUtils ? (window.QEUtils.buildYouTubeEmbedUrl(url) || url) : url;
+      settings.showreelUrl = normalized;
+      settings.showreelText = text;
+      await saveSiteSettings(settings);
+      loadShowreel();
+      logActivity(`Updated showreel: ${normalized}`);
+    }
+
+    async function clearShowreel() {
+      if (confirm('Are you sure you want to remove the showreel?')) {
+        await saveShowreel('', 'Showreel, 45 seconds');
+        document.getElementById('showreel-url').value = '';
+        document.getElementById('showreel-text').value = 'Showreel, 45 seconds';
+        alert('Showreel removed successfully!');
+      }
+    }
+
+    // Showreel form handler
+    document.getElementById('showreel-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('save-showreel-btn');
+      if (btn.disabled) return; // Prevent double-click
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const url = document.getElementById('showreel-url').value.trim();
+        const text = document.getElementById('showreel-text').value.trim();
+        await saveShowreel(url, text);
+        alert('Showreel saved successfully!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Showreel';
+      }
+    });
+
+    // Load site settings on dashboard load
+    const originalLoadDashboard = loadDashboard;
+    loadDashboard = function() {
+      originalLoadDashboard();
+      loadSiteSettingsIntoForm();
+      loadShowreel();
+    };
+  </script>
+</body>
+</html>

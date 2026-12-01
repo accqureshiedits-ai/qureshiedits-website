@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Qureshi Edits</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="assets/logo/official-logo.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="utils.js"></script>
+  <script src="config.js"></script>
+  <script src="analytics.js"></script>
+  <style>
+    .error-container {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .error-code {
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--electric-blue), var(--ice-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .error-message {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      color: var(--soft-white);
+      margin-bottom: 1rem;
+      max-width: 500px;
+    }
+    .error-sub {
+      color: var(--cool-silver);
+      margin-bottom: 2.5rem;
+      max-width: 400px;
+    }
+    .error-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    @media (max-width: 480px) {
+      .error-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      .error-actions .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+    });
+  </head>
+<body style="background: var(--midnight-ink);">
+
+  <!-- 3D Background Effects -->
+  <div class="bg-3d-gradient" aria-hidden="true"></div>
+  <div class="floating-shapes" aria-hidden="true">
+    <div class="shape-3d shape-1"></div>
+    <div class="shape-3d shape-2"></div>
+    <div class="shape-3d shape-3"></div>
+    <div class="shape-3d shape-4"></div>
+    <div class="shape-3d shape-5"></div>
+    <div class="shape-3d shape-6"></div>
+  </div>
+  <div class="grid-pattern" aria-hidden="true"></div>
+  <div class="particles-container" id="particles-container" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+        <span class="logo-text">QURESHI EDITS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="reviews.html" class="header-link">Reviews</a>
+        <a href="custom-quote.html" class="btn btn-primary header-btn">Get My Growth Plan</a>
+        <a href="index.html#contact" class="btn btn-primary header-btn" id="header-trial-btn">Test our creativity for $5</a>
+        <div class="chat-with-us-wrapper">
+          <button class="btn btn-secondary header-btn chat-btn" id="chat-with-us-btn" aria-label="Chat with us">💬 Chat With Us</button>
+          <div class="chat-dropdown" id="chat-dropdown">
+            <div class="chat-dropdown-header">
+              <h4>Chat With Us</h4>
+              <span class="chat-close" id="chat-close">✕</span>
+            </div>
+            <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">Talk to our team. Choose how you'd like to connect:</p>
+            <a href="custom-quote.html" class="chat-option" id="chat-meeting-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Book a Meeting'})">
+              <span class="chat-option-icon">📅</span>
+              <span class="chat-option-text">
+                <strong>Book a Meeting</strong>
+                <small>Get your free growth plan</small>
+              </span>
+            </a>
+            <a href="tel:+919596362602" class="chat-option" id="chat-call-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Call Us'})">
+              <span class="chat-option-icon">📞</span>
+              <span class="chat-option-text">
+                <strong>Call Us</strong>
+                <small>+91 95963 62602</small>
+              </span>
+            </a>
+            <a href="https://wa.me/919596362602" class="chat-option" id="chat-whatsapp-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Chat on WhatsApp'})">
+              <span class="chat-option-icon">💬</span>
+              <span class="chat-option-text">
+                <strong>Chat on WhatsApp</strong>
+                <small>WhatsApp: +91 95963 62602</small>
+              </span>
+            </a>
+          </div>
+        </div>
+        <button class="mobile-toggle" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="error-container">
+      <div class="error-code">404</div>
+      <h1 class="error-message">Page Not Found</h1>
+      <p class="error-sub">The page you're looking for doesn't exist or has been moved. Don't worry — our editing is better than our navigation.</p>
+      <div class="error-actions">
+        <a href="index.html" class="btn btn-primary header-btn">← Back to Home</a>
+        <a href="custom-quote.html" class="btn btn-secondary header-btn">Get My Growth Plan</a>
+        <a href="portfolio.html" class="btn btn-secondary header-btn">View Our Work</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+          </a>
+          <p style="margin-top: 1rem;" id="footer-tagline">Video editing agency for creators and businesses.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#work">Our Work</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="portfolio.html">View All Work</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#contact">Trial Edit ($5)</a></li>
+            <li><a href="custom-quote.html">Get a Quote</a></li>
+            <li><a href="subscribe.html">Get Price List</a></li>
+            <li><a href="editor-application.html">Join as Editor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Qureshi Edits. All rights reserved.</p>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="billing-policy.html">Billing Policy</a>
+        </div>
+        <a href="admin.html" class="admin-footer-icon" title="Admin Access" aria-label="Admin Access">🔒</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      QEUtils.initMobileNav();
+      QEUtils.initChatDropdown();
+      QEUtils.init3DEffects();
+    });
+  </script>
+</body>
+</html>

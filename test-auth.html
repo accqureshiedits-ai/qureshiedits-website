@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Auth Test - Qureshi Edits</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    .result { padding: 15px; margin: 10px 0; border-radius: 5px; }
+    .success { background: #d4edda; color: #155724; }
+    .error { background: #f8d7da; color: #721c24; }
+    input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; }
+    button { background: #2563EB; color: white; border: none; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h2>🔐 Admin Authentication Test</h2>
+  <p>Test the server-side password verification before deploying.</p>
+
+  <input type="password" id="test-password" placeholder="Enter admin password...">
+  <button onclick="testAuth()">Test Authentication</button>
+  <button onclick="clearResult()" style="background: #6c757d;">Clear</button>
+
+  <div id="result"></div>
+
+  <hr>
+  <h3>Instructions:</h3>
+  <ol>
+    <li>Deploy <code>admin-auth-check.gs</code> to your Google Apps Script</li>
+    <li>Update the URL below with your deployment link</li>
+    <li>Click "Test Authentication"</li>
+    <li>Try password: <code>Sahil@*123#</code></li>
+  </ol>
+
+  <label>Apps Script URL:</label>
+  <input type="text" id="script-url" value="" placeholder="https://script.google.com/macros/s/.../exec">
+
+  <script>
+    async function sha256(str) {
+      const buffer = new TextEncoder().encode(str);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function testAuth() {
+      const url = document.getElementById('script-url').value.trim();
+      const password = document.getElementById('test-password').value;
+      const resultDiv = document.getElementById('result');
+
+      if (!url) {
+        showResult('Please enter your Apps Script URL', false);
+        return;
+      }
+
+      if (!password) {
+        showResult('Please enter a password', false);
+        return;
+      }
+
+      resultDiv.innerHTML = '<p>Testing...</p>';
+
+      try {
+        const hash = await sha256(password);
+
+        const response = await fetch(url + '?action=admin_auth_check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ password_hash: hash })
+        });
+
+        const data = await response.json();
+        showResult(data.message, data.success, data.data);
+      } catch (err) {
+        showResult('Error: ' + err.message, false);
+      }
+    }
+
+    function showResult(message, success, data = null) {
+      const resultDiv = document.getElementById('result');
+      let html = `<div class="result ${success ? 'success' : 'error'}"><strong>${message}</strong>`;
+
+      if (data && data.session_id) {
+        html += `<br><small>Session ID: ${data.session_id}</small><br>`;
+        html += `<small>Expires: ${new Date(data.expires_at).toLocaleString()}</small>`;
+      }
+
+      html += '</div>';
+      resultDiv.innerHTML = html;
+    }
+
+    function clearResult() {
+      document.getElementById('result').innerHTML = '';
+      document.getElementById('test-password').value = '';
+    }
+  </script>
+</body>
+</html>

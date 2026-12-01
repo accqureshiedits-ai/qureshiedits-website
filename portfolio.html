@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Gallery | Qureshi Edits</title>
+  <meta name="description" content="Browse 1,500+ videos edited by Qureshi Edits across long-form, Shorts, Reels, TikToks, and podcasts. Filter by category, subcategory, and tags." />
+  <link rel="icon" href="assets/logo/official-logo.png" type="image/png" />
+  <link rel="canonical" href="https://qureshiedits.com/portfolio.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qureshiedits.com/portfolio.html" />
+  <meta property="og:title" content="Portfolio Gallery | Qureshi Edits" />
+  <meta property="og:description" content="Browse 1,500+ videos edited by Qureshi Edits across long-form, Shorts, Reels, TikToks, and podcasts." />
+  <meta property="og:image" content="https://qureshiedits.com/assets/logo/og-image.png" />
+  <meta property="og:site_name" content="Qureshi Edits" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://qureshiedits.com/portfolio.html" />
+  <meta name="twitter:title" content="Portfolio Gallery | Qureshi Edits" />
+  <meta name="twitter:description" content="Browse 1,500+ videos edited by Qureshi Edits across long-form, Shorts, Reels, TikToks, and podcasts." />
+  <meta name="twitter:image" content="https://qureshiedits.com/assets/logo/og-image.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sections-4-6.css" />
+  <script src="utils.js"></script>
+  <script src="config.js"></script>
+  <script src="analytics.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initMobileNav();
+    });
+</script>
+  <style>
+    /* Portfolio-specific styles */
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      background: var(--deep-navy);
+      border: 1px solid var(--border-dark);
+      color: var(--cool-silver);
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--electric-blue);
+      color: var(--soft-white);
+    }
+    .filter-btn.active {
+      background: var(--electric-blue);
+      border-color: var(--electric-blue);
+      color: #FFFFFF;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 400px;
+      margin: 1rem auto 2rem;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.8rem 1.25rem;
+      background: var(--deep-navy);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      color: var(--soft-white);
+      font-family: var(--font-family);
+      font-size: 0.95rem;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--electric-blue);
+    }
+    .search-box input::placeholder {
+      color: var(--cool-silver);
+    }
+    .video-card {
+      background: var(--deep-navy);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--electric-blue);
+      box-shadow: var(--shadow-3d-hover);
+    }
+    .video-thumbnail {
+      aspect-ratio: 16/9;
+      background: #0D1322;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .video-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-thumbnail .placeholder {
+      color: var(--cool-silver);
+      font-size: 0.85rem;
+    }
+    .video-thumbnail .play-overlay {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-thumbnail .play-overlay::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 16px solid #FFFFFF;
+      margin-left: 3px;
+    }
+    .video-info {
+      padding: 1.25rem;
+    }
+    .video-info h4 {
+      color: var(--soft-white);
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .video-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .video-tag {
+      font-size: 0.75rem;
+      color: var(--ice-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .no-results {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--cool-silver);
+    }
+    .no-results h3 {
+      color: var(--soft-white);
+      margin-bottom: 0.5rem;
+    }
+    .admin-link {
+      display: block;
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--cool-silver);
+      font-size: 0.85rem;
+    }
+    .admin-link a {
+      color: var(--electric-blue);
+    }
+    @media (max-width: 768px) {
+      .work-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .filter-section {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body style="background: var(--midnight-ink);">
+
+  <!-- 3D Background Effects -->
+  <div class="bg-3d-gradient" aria-hidden="true"></div>
+  <div class="floating-shapes" aria-hidden="true">
+    <div class="shape-3d shape-1"></div>
+    <div class="shape-3d shape-2"></div>
+    <div class="shape-3d shape-3"></div>
+    <div class="shape-3d shape-4"></div>
+    <div class="shape-3d shape-5"></div>
+    <div class="shape-3d shape-6"></div>
+  </div>
+  <div class="grid-pattern" aria-hidden="true"></div>
+  <div class="particles-container" id="particles-container" aria-hidden="true"></div>
+
+  <!-- Scroll to top indicator -->
+  <button class="scroll-indicator-3d" id="scroll-indicator" aria-label="Scroll to top" style="display: none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+        <span class="logo-text">QURESHI EDITS</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="reviews.html" class="header-link">Reviews</a>
+        <a href="custom-quote.html" class="btn btn-primary header-btn">Get My Growth Plan</a>
+        <a href="index.html#contact" class="btn btn-primary header-btn" id="header-trial-btn">Test our creativity for $5</a>
+        <div class="chat-with-us-wrapper">
+          <button class="btn btn-secondary header-btn chat-btn" id="chat-with-us-btn" aria-label="Chat with us">💬 Chat With Us</button>
+          <div class="chat-dropdown" id="chat-dropdown">
+            <div class="chat-dropdown-header">
+              <h4>Chat With Us</h4>
+              <span class="chat-close" id="chat-close">✕</span>
+            </div>
+            <p style="color: var(--cool-silver); font-size: 0.85rem; margin-bottom: 1rem;">Talk to our team. Choose how you'd like to connect:</p>
+            <a href="custom-quote.html" class="chat-option" id="chat-meeting-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Book a Meeting'})">
+              <span class="chat-option-icon">📅</span>
+              <span class="chat-option-text">
+                <strong>Book a Meeting</strong>
+                <small>Get your free growth plan</small>
+              </span>
+            </a>
+            <a href="tel:+919596362602" class="chat-option" id="chat-call-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Call Us'})">
+              <span class="chat-option-icon">📞</span>
+              <span class="chat-option-text">
+                <strong>Call Us</strong>
+                <small>+91 95963 62602</small>
+              </span>
+            </a>
+            <a href="https://wa.me/919596362602" class="chat-option" id="chat-whatsapp-link" onclick="QEAnalytics && QEAnalytics.trackEvent('chat_option', {option:'Chat on WhatsApp'})">
+              <span class="chat-option-icon">💬</span>
+              <span class="chat-option-text">
+                <strong>Chat on WhatsApp</strong>
+                <small>WhatsApp: +91 95963 62602</small>
+              </span>
+            </a>
+          </div>
+        </div>
+        <button class="mobile-toggle" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section style="padding: 4rem 0 2rem; text-align: center;">
+      <div class="container">
+        <h1 class="text-gradient-flow text-stagger-lines" style="margin-bottom: 1rem;"><span>Qureshi Edits</span><br><span>Portfolio</span></h1>
+        <p class="text-slide-up-3d" style="animation-delay: 0.3s; color: var(--cool-silver); max-width: 600px; margin: 0 auto;">
+          A curated collection of our highest-retention edits across all formats and niches.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section style="padding: 0 0 2rem;">
+      <div class="container">
+        <div class="search-box text-slide-up-3d">
+          <input type="text" id="search-input" placeholder="Search videos by title, category, or tag..." />
+        </div>
+
+        <div class="filter-section text-stagger-lines" style="margin-top: 1.5rem;">
+          <button class="filter-btn active text-slide-up-3d" data-category="all" data-type="main" style="animation-delay: 0.1s;">All</button>
+          <button class="filter-btn text-slide-up-3d" data-category="long-form" data-type="main" style="animation-delay: 0.2s;">Long-Form</button>
+          <button class="filter-btn text-slide-up-3d" data-category="short-form" data-type="main" style="animation-delay: 0.3s;">Short-Form</button>
+          <button class="filter-btn" id="clear-filters" style="border-color: var(--electric-blue); color: var(--ice-cyan);">✕ Clear filters</button>
+        </div>
+
+        <div class="filter-section text-stagger-lines" style="margin-top: 1rem;" id="audience-filter-section">
+          <span style="color: var(--ice-cyan); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; align-self: center;">Who we serve:</span>
+          <button class="filter-btn text-slide-up-3d" data-category="short-form-creators" data-type="audience" style="animation-delay: 0.4s;">Short-form creators</button>
+          <button class="filter-btn text-slide-up-3d" data-category="long-form-creators" data-type="audience" style="animation-delay: 0.5s;">Long-form creators</button>
+          <button class="filter-btn text-slide-up-3d" data-category="tiktok-creators" data-type="audience" style="animation-delay: 0.6s;">TikTok creators</button>
+          <button class="filter-btn text-slide-up-3d" data-category="broadcasters" data-type="audience" style="animation-delay: 0.7s;">Broadcasters</button>
+          <button class="filter-btn text-slide-up-3d" data-category="brands" data-type="audience" style="animation-delay: 0.8s;">Brands</button>
+        </div>
+
+        <div class="filter-section text-stagger-lines" style="margin-top: 1rem;" id="subcategory-filter-section">
+          <!-- Subcategories will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section style="padding: 0 0 4rem;">
+      <div class="container">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+          <div id="filter-results" style="color: var(--cool-silver); font-size:0.9rem;">Loading videos…</div>
+          <div id="active-filters-note" style="color: var(--ice-cyan); font-size:0.85rem;"></div>
+        </div>
+        <div id="video-gallery" class="work-grid">
+          <!-- Videos will be populated by JavaScript -->
+        </div>
+        <div id="no-results" class="no-results" style="display: none;">
+          <h3>No videos found</h3>
+          <p id="no-results-detail">Try adjusting your search or filter criteria.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer Section -->
+    <section style="padding: 0 0 3rem;">
+      <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; padding: 1.5rem; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: var(--radius);">
+          <p style="color: var(--cool-silver); font-size: 0.875rem; line-height: 1.6; margin: 0; text-align: center;">
+            <strong style="color: var(--soft-white);">Disclaimer:</strong> All video content rights belong to their respective owners. Qureshi Edits provides professional video editing services only and does not claim ownership of the original footage, intellectual property, or any copyrighted material featured in this portfolio. All work showcased represents editing services performed for clients.
+          </p>
+        </div>
+      </div>
+      </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="assets/logo/official-logo.png" alt="Qureshi Edits" style="height: 40px; width: auto;" />
+          </a>
+          <p style="margin-top: 1rem;" id="footer-tagline">Video editing agency for creators and businesses.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#work">Our Work</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="portfolio.html">View All Work</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#contact" id="footer-trial-link">Trial Edit ($5)</a></li>
+            <li><a href="custom-quote.html">Get a Quote</a></li>
+            <li><a href="subscribe.html">Get Price List</a></li>
+            <li><a href="editor-application.html">Join as Editor</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footer-copyright">&copy; 2026 Qureshi Edits. All rights reserved.</p>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+          <a href="billing-policy.html">Billing Policy</a>
+        </div>
+        <a href="admin.html" class="admin-footer-icon" title="Admin Access" aria-label="Admin Access">🔒</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Video database (will be populated from localStorage if available)
+    let videos = [
+      // Long-Form Videos
+      { id: 1, title: "Educational Deep-Dive", categories: ["long-form"], audience: ["long-form-creators", "short-form-creators"], subcategory: "talking-head", tags: ["education", "tutorial"], thumbnail: "", youtube_url: "" },
+      { id: 2, title: "Brand Story Documentary", categories: ["long-form"], audience: ["brands", "long-form-creators"], subcategory: "documentary", tags: ["storytelling", "brand"], thumbnail: "", youtube_url: "" },
+      { id: 3, title: "Luxury Property Tour", categories: ["long-form"], audience: ["broadcasters", "long-form-creators"], subcategory: "real-estate", tags: ["property", "real estate"], thumbnail: "", youtube_url: "" },
+      { id: 4, title: "Product Explainer", categories: ["long-form"], audience: ["brands", "long-form-creators"], subcategory: "explainer", tags: ["product", "explainer"], thumbnail: "", youtube_url: "" },
+      { id: 5, title: "Corporate Training", categories: ["long-form"], audience: ["brands", "long-form-creators"], subcategory: "corporate", tags: ["training", "corporate"], thumbnail: "", youtube_url: "" },
+
+      // Short-Form Videos
+      { id: 6, title: "Dynamic Reel", categories: ["short-form"], audience: ["short-form-creators", "tiktok-creators"], subcategory: "motion-graphics", tags: ["reels", "graphics"], thumbnail: "", youtube_url: "" },
+      { id: 7, title: "Product Ad", categories: ["short-form"], audience: ["brands", "short-form-creators", "tiktok-creators"], subcategory: "ads", tags: ["advertisement", "product"], thumbnail: "", youtube_url: "" },
+      { id: 8, title: "Podcast Highlight", categories: ["short-form"], audience: ["short-form-creators", "long-form-creators"], subcategory: "podcast", tags: ["podcast", "clip"], thumbnail: "", youtube_url: "" },
+      { id: 9, title: "Vlog Moment", categories: ["short-form"], audience: ["short-form-creators", "tiktok-creators"], subcategory: "lifestyle", tags: ["vlog", "lifestyle"], thumbnail: "", youtube_url: "" },
+      { id: 10, title: "SaaS Explainer", categories: ["short-form"], audience: ["brands", "short-form-creators"], subcategory: "explainer", tags: ["saas", "explainer"], thumbnail: "", youtube_url: "" },
+      { id: 11, title: "Property Teaser", categories: ["short-form"], audience: ["broadcasters", "short-form-creators"], subcategory: "real-estate", tags: ["property", "teaser"], thumbnail: "", youtube_url: "" },
+      { id: 12, title: "Faceless Tutorial", categories: ["short-form"], audience: ["short-form-creators", "tiktok-creators"], subcategory: "faceless", tags: ["tutorial", "faceless"], thumbnail: "", youtube_url: "" },
+      { id: 13, title: "Talking Head Tip", categories: ["short-form"], audience: ["short-form-creators", "long-form-creators"], subcategory: "talking-head", tags: ["tip", "talking head"], thumbnail: "", youtube_url: "" },
+      { id: 14, title: "Documentary Clip", categories: ["short-form"], audience: ["long-form-creators", "short-form-creators"], subcategory: "documentary", tags: ["documentary", "clip"], thumbnail: "", youtube_url: "" },
+
+      // Multi-category example
+      { id: 15, title: "Advertisement with Motion Graphics", categories: ["short-form", "long-form"], audience: ["brands", "short-form-creators", "long-form-creators"], subcategory: "motion-graphics", tags: ["advertisement", "motion graphics", "promo"], thumbnail: "", youtube_url: "" }
+    ];
+
+    // Subcategories for each main category
+    const subcategories = {
+      'long-form': ['talking-head', 'documentary', 'real-estate', 'explainer', 'corporate', 'podcast'],
+      'short-form': ['motion-graphics', 'ads', 'podcast', 'lifestyle', 'explainer', 'real-estate', 'faceless', 'talking-head', 'documentary']
+    };
+
+    // DOM elements
+    const gallery = document.getElementById('video-gallery');
+    const searchInput = document.getElementById('search-input');
+    const noResults = document.getElementById('no-results');
+    const noResultsDetail = document.getElementById('no-results-detail');
+    const filterSection = document.getElementById('subcategory-filter-section');
+    const resultsEl = document.getElementById('filter-results');
+    const activeFiltersNote = document.getElementById('active-filters-note');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+
+    // ---- Filter state (main = single type; sub + audience = multi-select OR) ----
+    let activeMain = 'all';            // 'all' | 'long-form' | 'short-form'
+    let activeSubs = new Set();        // subcategory slugs
+    let activeAudience = new Set();    // "who we serve" values
+
+    // Normalize a stored video so every list field is a real array.
+    function normalizeVideo(v) {
+      const categories = Array.isArray(v.categories) ? v.categories : (v.category ? [v.category] : []);
+      const subcategory = Array.isArray(v.subcategory) ? v.subcategory : (v.subcategory ? [v.subcategory] : []);
+      const tags = Array.isArray(v.tags) ? v.tags : (v.tags ? [String(v.tags)] : []);
+      const audience = Array.isArray(v.audience) ? v.audience : [];
+      return {
+        id: v.id != null ? v.id : Date.now() + Math.random(),
+        title: v.title || 'Untitled',
+        categories: categories.length ? categories : ['short-form'],
+        subcategory,
+        tags,
+        audience,
+        youtube_url: v.youtube_url || v.link || '',
+        thumbnail: v.thumbnail || ''
+      };
+    }
+
+    // Load videos from localStorage (kept in sync with the backend by config.js)
+    function loadVideos() {
+      const saved = localStorage.getItem('qe_videos');
+      if (saved) {
+        try { videos = JSON.parse(saved).map(normalizeVideo); }
+        catch (e) { console.error('Failed to parse qe_videos:', e); }
+      }
+      // Always normalize in case videos came from default definitions (subcategory as string) or localStorage without normalization
+      videos = videos.map(normalizeVideo);
+    }
+
+    function getUniqueSubcategories(list) {
+      const s = new Set();
+      list.forEach(v => v.subcategory.forEach(c => s.add(c)));
+      return Array.from(s).sort();
+    }
+
+    function formatSubcategory(subcat) {
+      return String(subcat).split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' ');
+    }
+
+    function formatCategories(categories) {
+      if (!categories || !categories.length) return '';
+      return categories.map(c => c === 'long-form' ? 'Long-Form' : c === 'short-form' ? 'Short-Form' : c).join(', ');
+    }
+
+    function activeFiltersSummary() {
+      const bits = [];
+      if (activeMain !== 'all') bits.push(activeMain === 'long-form' ? 'Long-Form' : 'Short-Form');
+      if (activeSubs.size) bits.push('subcategory: ' + Array.from(activeSubs).map(formatSubcategory).join(', '));
+      if (activeAudience.size) bits.push('who we serve: ' + Array.from(activeAudience).map(formatSubcategory).join(', '));
+      return bits.join('  ·  ');
+    }
+
+    // (re)build the dynamic subcategory row for the current main type
+    function renderSubcategories() {
+      filterSection.innerHTML = '';
+      const relevant = activeMain === 'all' ? videos : videos.filter(v => v.categories.includes(activeMain));
+      const subcats = getUniqueSubcategories(relevant);
+      subcats.forEach(value => {
+        const b = document.createElement('button');
+        b.className = 'filter-btn';
+        b.textContent = formatSubcategory(value);
+        b.dataset.category = value;
+        b.dataset.type = 'sub';
+        if (activeSubs.has(value)) b.classList.add('active');
+        b.addEventListener('click', () => toggleFilter('sub', value, b));
+        filterSection.appendChild(b);
+      });
+      if (subcats.length === 0) {
+        const span = document.createElement('span');
+        span.style.cssText = 'color:var(--cool-silver);font-size:.85rem;align-self:center;';
+        span.textContent = activeMain === 'all' ? 'No subcategories yet.' : 'No subcategories for this type yet.';
+        filterSection.appendChild(span);
+      }
+    }
+
+    function renderGallery(list) {
+      gallery.innerHTML = '';
+      if (list.length === 0) {
+        noResults.style.display = 'block';
+        const summary = activeFiltersSummary();
+        noResultsDetail.textContent = summary
+          ? 'No videos match: ' + summary + (searchInput.value.trim() ? ' and search "' + searchInput.value.trim() + '"' : '') + '. Press "Clear filters" to reset.'
+          : 'No videos yet. Add one in the admin panel first.';
+        if (resultsEl) resultsEl.textContent = '0 videos';
+        if (activeFiltersNote) activeFiltersNote.textContent = '';
+        return;
+      }
+      noResults.style.display = 'none';
+      if (resultsEl) resultsEl.textContent = list.length + ' video' + (list.length === 1 ? '' : 's');
+      if (activeFiltersNote) activeFiltersNote.textContent = activeFiltersSummary() ? ('Filters: ' + activeFiltersSummary()) : '';
+
+      const esc = window.QEUtils ? window.QEUtils.escapeHtml : (s => s);
+      list.forEach((video, index) => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.style.animation = `fadeInUp3D 0.6s cubic-bezier(0.16, 1, 0.3, 1) both`;
+        card.style.animationDelay = `${0.1 + index * 0.05}s`;
+        const vertical = video.categories.includes('short-form') && !video.categories.includes('long-form');
+        const link = video.youtube_url || video.link || '';
+        const player = (window.QEUtils && window.QEUtils.buildVideoCard)
+          ? window.QEUtils.buildVideoCard(link, { title: video.title, orientation: vertical ? 'vertical' : 'horizontal' })
+          : '<div class="qe-vcard" style="aspect-ratio:' + (vertical ? '9/16' : '16/9') + ';position:relative;width:100%;overflow:hidden;border-radius:8px;background:#000;display:flex;align-items:center;justify-content:center;"><div style="color:var(--cool-silver);font-size:1.2rem;">Video Preview</div></div>';
+        const categoriesDisplay = formatCategories(video.categories);
+        card.innerHTML = `
+          <div class="video-thumbnail" style="aspect-ratio:${vertical ? '9/16' : '16/9'};">
+            ${player}
+          </div>
+          <div class="video-info">
+            <h4 class="text-shimmer">${esc(video.title)}</h4>
+            <div class="video-meta">
+              ${categoriesDisplay ? `<span class="video-tag text-float" style="background: rgba(37, 99, 235, 0.2);">${esc(categoriesDisplay)}</span>` : ''}
+              ${video.subcategory.map(s => `<span class="video-tag text-float">${esc(formatSubcategory(s))}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    // Central filter application (AND across groups, OR within a group)
+    function applyAllFilters() {
+      let list = videos.slice();
+      if (activeMain !== 'all') list = list.filter(v => v.categories.includes(activeMain));
+      if (activeSubs.size) list = list.filter(v => v.subcategory.some(s => activeSubs.has(s)));
+      // "Who we serve" group = sub-categories; match against video's audience field if available,
+      // otherwise fall back to checking subcategory array for any match
+      if (activeAudience.size) {
+        list = list.filter(v => {
+          const videoAudience = Array.isArray(v.audience) ? v.audience : (v.audience ? [v.audience] : []);
+          if (videoAudience.length) {
+            return videoAudience.some(a => activeAudience.has(String(a).toLowerCase()));
+          }
+          // Fall back: check if any subcategory matches an active audience value
+          return v.subcategory.some(s => activeAudience.has(String(s).toLowerCase()));
+        });
+      }
+      const term = searchInput.value.trim().toLowerCase();
+      if (term) {
+        list = list.filter(v =>
+          v.title.toLowerCase().includes(term) ||
+          v.tags.some(t => String(t).toLowerCase().includes(term)) ||
+          v.subcategory.some(s => String(s).toLowerCase().includes(term)));
+      }
+      renderGallery(list);
+      // Update filter results counter and active-filters-note
+      if (resultsEl) resultsEl.textContent = list.length + ' video' + (list.length === 1 ? '' : 's');
+      if (activeFiltersNote) activeFiltersNote.textContent = activeFiltersSummary() ? ('Filters: ' + activeFiltersSummary()) : '';
+    }
+
+    // Toggle a filter button on/off, then re-apply
+    function toggleFilter(kind, value, btn) {
+      if (kind === 'main') {
+        activeMain = (activeMain === value && value !== 'all') ? 'all' : value;
+        document.querySelectorAll('.filter-btn[data-type="main"]').forEach(b => b.classList.remove('active'));
+        const allBtn = document.querySelector('.filter-btn[data-category="all"][data-type="main"]');
+        (activeMain === 'all' ? allBtn : btn).classList.add('active');
+        activeSubs.clear(); // subcategories are type-specific
+        renderSubcategories();
+      } else if (kind === 'sub') {
+        if (activeSubs.has(value)) { activeSubs.delete(value); btn.classList.remove('active'); }
+        else { activeSubs.add(value); btn.classList.add('active'); }
+      } else if (kind === 'audience') {
+        if (activeAudience.has(value)) { activeAudience.delete(value); btn.classList.remove('active'); }
+        else { activeAudience.add(value); btn.classList.add('active'); }
+      }
+      applyAllFilters();
+    }
+
+    function clearFilters() {
+      activeMain = 'all'; activeSubs.clear(); activeAudience.clear();
+      searchInput.value = '';
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        if (b.dataset.type === 'main' && b.dataset.category === 'all') b.classList.add('active');
+        else b.classList.remove('active');
+      });
+      renderSubcategories();
+      applyAllFilters();
+    }
+
+    // Wire up the static main + audience buttons
+    document.querySelectorAll('.filter-btn[data-type="main"]').forEach(btn => {
+      btn.addEventListener('click', () => toggleFilter('main', btn.dataset.category, btn));
+    });
+    document.querySelectorAll('.filter-btn[data-type="audience"]').forEach(btn => {
+      btn.addEventListener('click', () => toggleFilter('audience', btn.dataset.category, btn));
+    });
+    if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', clearFilters);
+    searchInput.addEventListener('input', applyAllFilters);
+
+    // Initialize
+    function init() {
+      loadVideos();  // This now normalizes all video entries
+      renderSubcategories();
+      applyAllFilters();
+    }
+    init();
+
+    // Re-render when the backend sync lands (fixes "sometimes works" timing).
+    document.addEventListener('qe:data-synced', () => { loadVideos(); renderSubcategories(); applyAllFilters(); });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      QEUtils.initMobileNav();
+      QEUtils.initChatDropdown();
+      QEUtils.init3DEffects();
+      loadVideos();
+      applyAllFilters();
+      // Sync fresh data from backend on page load
+      if (window.QESiteSettings) window.QESiteSettings.syncFromBackend();
+      // Re-render videos when backend data syncs
+      document.addEventListener('qe:data-synced', () => {
+        if (window.QESiteSettings) window.QESiteSettings.renderHomepageVideos();
+        loadVideos();
+        renderSubcategories();
+        applyAllFilters();
+      });
+    });
+
+    // Cross-tab sync: update when other tabs change localStorage
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.startsWith('qe_')) {
+        loadVideos();
+        renderSubcategories();
+        applyAllFilters();
+      }
+    });
+  </script>
+</body>
+</html>

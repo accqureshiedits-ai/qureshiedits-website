@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Qureshi Edits — 3D & Smooth Animation Enhancements
+   ========================================================================== */
+
+/* Enhanced 3D Layering & Smooth Transitions */
+.card-3d, .work-card, .service-card, .workflow-step, .review-card, .pricing-card, .form-card {
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Hover Lift effect for 3D appearance */
+.work-card:hover, .service-card:hover, .workflow-step:hover, .pricing-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 45px -10px rgba(37, 99, 235, 0.3), 0 0 0 1px rgba(86, 200, 255, 0.4);
+}
+
+/* Subtle Floating Animation for Hero Elements */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.showreel-container {
+  animation: floatSlow 6s ease-in-out infinite;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(86, 200, 255, 0.2);
+}
+
+/* Glowing 3D Button Press Effect */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
+}
+
+.btn-primary:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Section 7, 8, 9 Specific Styles */
+.case-study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.case-study-box {
+  background: var(--deep-navy);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-3d);
+}
+
+.metrics-row {
+  display: flex;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  align-items: center;
+}
+
+.metric-box {
+  background: var(--midnight-ink);
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  flex: 1;
+  text-align: center;
+}
+
+.metric-box span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ice-cyan);
+}
+
+/* Reviews Grid (Section 8) */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.review-card {
+  background: var(--deep-navy);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-3d);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: fadeInUp3D 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review-card:nth-child(1) { animation-delay: 0.1s; }
+.review-card:nth-child(2) { animation-delay: 0.2s; }
+.review-card:nth-child(3) { animation-delay: 0.3s; }
+.review-card:nth-child(4) { animation-delay: 0.4s; }
+.review-card:nth-child(5) { animation-delay: 0.5s; }
+.review-card:nth-child(6) { animation-delay: 0.6s; }
+
+.review-card h3 {
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--soft-white), var(--ice-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.review-card p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  transition: color 0.3s ease;
+}
+
+.review-card:hover p {
+  color: var(--soft-white);
+}
+
+.review-stars {
+  color: #F59E0B; /* Star Gold */
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  letter-spacing: 4px;
+  animation: textPulseGlow 2s ease-in-out infinite;
+}
+
+.review-card:hover {
+  transform: perspective(1000px) rotateX(-3deg) rotateY(3deg) translateY(-8px) translateZ(20px);
+  border-color: var(--electric-blue);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.whatsapp-mockup {
+  background: rgba(8, 11, 18, 0.6);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--electric-blue);
+  font-size: 0.95rem;
+  color: var(--soft-white);
+}
+
+.client-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.client-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+}
+
+/* Section 9: Write a Review Box */
+.review-portal {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--deep-navy);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-3d);
+}
+
+/* Reviews Marquee (scrolling row) */
+.reviews-marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  gap: 2rem;
+  width: fit-content;
+  animation: marquee 30s linear infinite;
+}
+
+.reviews-marquee-wrapper:hover .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+  }
+}
+
+.review-marquee-card {
+  width: 420px;
+  background: var(--deep-navy);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+  animation: fadeInUp3D 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review-marquee-card:nth-child(1) { animation-delay: 0.1s; }
+.review-marquee-card:nth-child(2) { animation-delay: 0.2s; }
+.review-marquee-card:nth-child(3) { animation-delay: 0.3s; }
+.review-marquee-card:nth-child(4) { animation-delay: 0.4s; }
+.review-marquee-card:nth-child(5) { animation-delay: 0.5s; }
+.review-marquee-card:nth-child(6) { animation-delay: 0.6s; }
+
+.review-marquee-card:hover {
+  transform: perspective(1000px) rotateX(-3deg) rotateY(3deg) translateY(-8px) translateZ(20px);
+  border-color: var(--electric-blue);
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.review-marquee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.review-name {
+  font-weight: 600;
+  color: var(--soft-white);
+  font-size: 1.25rem;
+  background: linear-gradient(90deg, var(--soft-white), var(--ice-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.review-stars {
+  color: #F59E0B;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  animation: textPulseGlow 2s ease-in-out infinite;
+}
+
+.review-text {
+  color: var(--cool-silver);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  min-height: 6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.review-marquee-card:hover .review-text {
+  color: var(--soft-white);
+}
+
+.review-meta {
+  border-top: 1px solid var(--border-dark);
+  padding-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--cool-silver);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review-channel-link {
+  color: var(--electric-blue);
+  text-decoration: underline;
+}
+
+.review-channel-name {
+  color: var(--cool-silver);
+}
+
+/* Star Rating Input */
+.star-rating {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--border-dark);
+}
+
+.star.active, .star:hover, .star-full {
+  color: #F59E0B;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--soft-white);
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--midnight-ink);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  color: var(--soft-white);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+@media (max-width: 992px) {
+  .case-study-grid, .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
