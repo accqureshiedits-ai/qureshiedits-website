@@ -1845,6 +1845,39 @@ a {
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--midnight-ink);
+    flex-direction: column;
+    padding: 1rem 0;
+    z-index: 999;
+    border-bottom: 1px solid var(--border-dark);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .nav-links li {
+    width: 100%;
+  }
+  .nav-links a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--soft-white);
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border-dark);
+    transition: background 0.2s ease;
+  }
+  .nav-links a:hover {
+    background: var(--deep-navy);
+    color: var(--ice-cyan);
+  }
+  .nav-links a:last-child {
+    border-bottom: none;
   }
   .nav-actions .btn-primary {
     display: none;
@@ -1857,6 +1890,7 @@ a {
   }
   .mobile-toggle {
     display: block;
+    z-index: 1001;
   }
   .chat-with-us-wrapper, .chat-btn {
     display: block !important;
@@ -1870,25 +1904,28 @@ a {
     gap: 1.5rem;
   }
   .stat-card {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1rem;
   }
   .stat-number {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
-  .hero {
-    padding: 3rem 0 2rem;
-  }
-  .hero-content h1 {
     font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
+  .hero {
+    padding: 2rem 0 1.5rem;
+  }
+  .hero-content h1 {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
   .hero-subline {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
   .sticky-mobile-bar {
     display: block;
   }
   .container {
-    padding: 0 1rem;
+    padding: 0 0.75rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .work-grid, .services-grid, .workflow-grid {
     grid-template-columns: 1fr;
@@ -1900,6 +1937,24 @@ a {
   }
   [style*="repeat(4, 1fr)"] {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Prevent horizontal overflow */
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Ensure all images and media fit */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Fix wide tables and forms */
+  table, form {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -2125,3 +2180,101 @@ section:nth-child(3) { animation-delay: 0.2s; }
 section:nth-child(4) { animation-delay: 0.3s; }
 section:nth-child(5) { animation-delay: 0.4s; }
 section:nth-child(6) { animation-delay: 0.5s; }
+/* ============================================
+   ADDITIONAL MOBILE FIXES
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Add bottom padding to body so content isn't hidden behind sticky bar */
+  body {
+    padding-bottom: 70px !important;
+  }
+
+  /* Ensure all sections have proper mobile spacing */
+  section, .section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* Fix text size readability on small screens */
+  h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.3;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+  }
+  p, li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* Ensure buttons are touch-friendly */
+  button, .btn, a.btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1.25rem;
+  }
+
+  /* Fix wide tables on mobile */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+
+  /* Improve form input sizes for touch */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px;
+    padding: 0.875rem;
+    min-height: 48px;
+  }
+
+  /* Ensure images don't overflow */
+  img, svg, canvas, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Fix iframes */
+  iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+
+  /* Prevent horizontal scroll on all elements */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+}
+
+/* Tablet breakpoints */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    max-width: 90%;
+  }
+  .nav-links {
+    gap: 1.5rem;
+  }
+  .hero-content h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+}

@@ -335,18 +335,41 @@
     const toggle = document.querySelector('.mobile-toggle');
     const navLinks = document.querySelector('.nav-links');
     if (toggle && navLinks) {
-      toggle.addEventListener('click', () => {
-        const isOpen = navLinks.style.display === 'flex';
-        navLinks.style.display = isOpen ? 'none' : 'flex';
-        if (!isOpen) {
-          navLinks.style.flexDirection = 'column';
-          navLinks.style.position = 'absolute';
-          navLinks.style.top = '100%';
-          navLinks.style.left = '0';
-          navLinks.style.width = '100%';
-          navLinks.style.background = 'var(--midnight-ink)';
-          navLinks.style.padding = '1.5rem';
-          navLinks.style.borderBottom = '1px solid var(--border-dark)';
+      // Add click handler to toggle class
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navLinks.classList.toggle('active');
+        const isOpen = navLinks.classList.contains('active');
+        toggle.innerHTML = isOpen ? '✕' : '☰';
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Toggle navigation menu');
+      });
+
+      // Close menu when clicking a link (for single-page navigation)
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          if (link.getAttribute('href').startsWith('#')) {
+            navLinks.classList.remove('active');
+            toggle.innerHTML = '☰';
+            toggle.setAttribute('aria-label', 'Toggle navigation menu');
+          }
+        });
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!navLinks.contains(e.target) && !toggle.contains(e.target)) {
+          navLinks.classList.remove('active');
+          toggle.innerHTML = '☰';
+          toggle.setAttribute('aria-label', 'Toggle navigation menu');
+        }
+      });
+
+      // Close menu on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          navLinks.classList.remove('active');
+          toggle.innerHTML = '☰';
+          toggle.setAttribute('aria-label', 'Toggle navigation menu');
         }
       });
     }
