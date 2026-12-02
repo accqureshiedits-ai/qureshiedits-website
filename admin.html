@@ -10,12 +10,13 @@
   <script src="utils.js"></script>
   <script src="config.js"></script>
   <script src="analytics.js"></script>
-<script>
+  <script src="indexeddb-helper.js"></script>
+  <script>
     document.addEventListener('DOMContentLoaded', () => {
-      initMobileNav();
+      QEUtils.initMobileNav();
+      checkLoginStatus();
     });
   </script>
-  <script src="indexeddb-helper.js"></script>
   <style>
     .admin-container {
       max-width: 1200px;
@@ -944,21 +945,6 @@ Click OK to refresh and see the latest version.`;
       }
     }
 
-    // Check login status on page load (with session validation)
-    async function checkLoginStatus() {
-      // First try to validate existing session
-      const validSession = await validateExistingSession();
-
-      if (validSession) {
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        loadDashboard();
-      } else {
-        document.getElementById('login-section').classList.remove('hidden');
-        document.getElementById('admin-panel').classList.add('hidden');
-      }
-    }
-
     // Load all admin data on panel open
     async function loadDashboard() {
       // Load videos
@@ -1481,24 +1467,6 @@ Click OK to refresh and see the latest version.`;
       localStorage.setItem('qe_metrics', JSON.stringify(metrics) // QEIndexedDB.setItem('qe_metrics', JSON.stringify(metrics));
       logActivity(`Page view: ${page}`);
     }
-
-    // Check login status on page load (with session validation)
-    async function checkLoginStatus() {
-      // First try to validate existing session
-      const validSession = await validateExistingSession();
-
-      if (validSession) {
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        loadDashboard();
-      } else {
-        document.getElementById('login-section').classList.remove('hidden');
-        document.getElementById('admin-panel').classList.add('hidden');
-      }
-    }
-
-    // Run login status check on page load
-    checkLoginStatus();
 
     // Issue Review Code form handler
     document.getElementById('issue-code-form')?.addEventListener('submit', async function(e) {
